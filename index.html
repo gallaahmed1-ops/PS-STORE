@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مكتبة ألعاب بلايستيشن</title>
+    <title>مكتبة ألعاب بلايستيشن الشاملة</title>
     <!-- استدعاء خط Cairo المودرن والناعم -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,8 +19,8 @@
             --accent-pink: #ff0078;
             --bg: #07090e;
             --surface: #0f1420;
-            --surface-card: rgba(19, 26, 42, 0.85);
-            --surface-hover: rgba(28, 38, 61, 0.95);
+            --surface-card: rgba(19, 26, 42, 0.88);
+            --surface-hover: rgba(28, 38, 61, 0.96);
             --text-main: #f5f8fc;
             --text-muted: #8e9bb0;
             --accent-gold: #ffc83b;
@@ -32,12 +32,16 @@
             --radius-sm: 10px;
             --radius-md: 16px;
             --radius-lg: 24px;
-            --transition-fast: 0.2s ease;
-            --transition-smooth: 0.3s ease;
+            --transition-fast: 0.18s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --transition-smooth: 0.28s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
         
         * {
             box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
         }
         
         @property --border-angle {
@@ -58,25 +62,94 @@
             -webkit-font-smoothing: antialiased;
             position: relative;
             min-height: 100vh;
+            transition: background-color 0.4s ease;
+            overflow-x: hidden;
+        }
+        /* 3. ذرات النيون المتطايرة في الخلفية (خفيفة جداً ومسرّعة بـ GPU) */
+        
+        .ambient-particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            bottom: -20px;
+            border-radius: 50%;
+            background: var(--accent-cyan);
+            box-shadow: 0 0 10px var(--accent-cyan), 0 0 20px var(--primary);
+            opacity: 0;
+            animation: floatParticle linear infinite;
+            will-change: transform, opacity;
+        }
+        
+        .particle:nth-child(even) {
+            background: var(--accent-purple);
+            box-shadow: 0 0 10px var(--accent-purple), 0 0 20px var(--accent-pink);
+        }
+        
+        .particle:nth-child(3n) {
+            background: var(--accent-gold);
+            box-shadow: 0 0 8px var(--accent-gold);
+        }
+        
+        @keyframes floatParticle {
+            0% {
+                transform: translate3d(0, 0, 0) scale(0.6);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.45;
+            }
+            80% {
+                opacity: 0.35;
+            }
+            100% {
+                transform: translate3d(var(--drift-x, 30px), -105vh, 0) scale(1.1);
+                opacity: 0;
+            }
+        }
+        
+        body.gaming-mode .particle {
+            animation-duration: 9s !important;
+            filter: brightness(1.3);
+        }
+        /* 4. وضع الجيمنج الغامر (Immersive Gaming Mode) */
+        
+        body.gaming-mode {
+            --bg: #030408;
+            --surface-card: rgba(12, 17, 29, 0.94);
+            --surface-hover: rgba(18, 26, 44, 0.98);
+            background-image: linear-gradient(rgba(0, 240, 255, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(112, 0, 255, 0.045) 1px, transparent 1px), radial-gradient(circle at 50% 0%, rgba(0, 240, 255, 0.14) 0%, transparent 65%);
+            background-size: 42px 42px, 42px 42px, 100% 100%;
+        }
+        
+        body.gaming-mode header {
+            background: linear-gradient(180deg, rgba(3, 4, 8, 0.98) 0%, rgba(0, 112, 209, 0.22) 100%);
+            box-shadow: 0 10px 40px rgba(0, 240, 255, 0.15);
+        }
+        
+        body.gaming-mode .card {
+            border-color: rgba(0, 240, 255, 0.16);
         }
         /* إطار النيون المتحرك الخفيف والسريع */
         
         body::before {
             content: '';
             position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            inset: 0;
             pointer-events: none;
             z-index: 99999;
             padding: 2px;
-            border-radius: 0;
-            background: conic-gradient( from var(--border-angle), #00f0ff 0%, #0070d1 25%, transparent 50%, #0070d1 75%, #00f0ff 100%);
+            background: conic-gradient(from var(--border-angle), #00f0ff 0%, #0070d1 25%, transparent 50%, #0070d1 75%, #00f0ff 100%);
             -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
             -webkit-mask-composite: xor;
             mask-composite: exclude;
-            animation: rotateBorder 4s linear infinite;
+            animation: rotateBorder 5s linear infinite;
+            will-change: --border-angle;
         }
         
         @keyframes rotateBorder {
@@ -84,12 +157,12 @@
                 --border-angle: 360deg;
             }
         }
-        /* شريط الإعلانات المتحرك العلوي (بالاتجاه المعاكس) */
+        /* شريط الإعلانات المتحرك العلوي */
         
         .ticker-bar {
             background: linear-gradient(90deg, #0f1420, #0070d1, #7000ff, #0f1420);
             background-size: 300% 300%;
-            animation: gradientMove 8s ease infinite;
+            animation: gradientMove 10s ease infinite;
             color: #ffffff;
             padding: 8px 0;
             font-size: 13px;
@@ -98,6 +171,7 @@
             overflow: hidden;
             white-space: nowrap;
             position: relative;
+            z-index: 2;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
         }
         
@@ -117,6 +191,11 @@
             display: inline-block;
             animation: marqueeReverse 40s linear infinite;
             padding-right: 100%;
+            will-change: transform;
+        }
+        
+        .ticker-bar:hover .ticker-content {
+            animation-play-state: paused;
         }
         
         .ticker-content span {
@@ -138,11 +217,13 @@
         
         header {
             background: linear-gradient(135deg, rgba(7, 9, 14, 0.95) 0%, rgba(0, 50, 130, 0.7) 100%);
-            padding: 30px 20px;
+            padding: 28px 20px;
             text-align: center;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
             position: relative;
+            z-index: 2;
             border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            transition: background 0.4s ease, box-shadow 0.4s ease;
         }
         
         h1 {
@@ -163,15 +244,58 @@
             letter-spacing: 1px;
             text-transform: uppercase;
         }
+        /* زر تفعيل وضع الجيمنج الغامر */
+        
+        .gaming-mode-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(15, 20, 32, 0.85);
+            color: var(--text-main);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+            z-index: 10;
+        }
+        
+        .gaming-mode-btn:hover {
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.35);
+            transform: translateY(-2px);
+        }
+        
+        .gaming-mode-btn.active {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--primary) 100%);
+            color: #030408;
+            border-color: #ffffff;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+        }
+        
+        @media (max-width: 600px) {
+            .gaming-mode-btn {
+                position: static;
+                margin-top: 14px;
+            }
+        }
         /* الحاوية الرئيسية */
         
         .container {
             max-width: 1280px;
             margin: 35px auto;
-            padding: 0 20px;
+            padding: 0 20px 80px 20px;
             display: flex;
             flex-wrap: wrap;
             gap: 28px;
+            position: relative;
+            z-index: 2;
         }
         
         .games-section {
@@ -197,7 +321,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
         
         .filter-buttons {
@@ -205,6 +329,44 @@
             gap: 10px;
             flex-wrap: wrap;
             align-items: center;
+        }
+        
+        .genre-filter-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px 14px;
+            background: rgba(15, 20, 32, 0.6);
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .genre-btn {
+            background: rgba(19, 26, 42, 0.8);
+            color: var(--text-muted);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 700;
+            font-family: inherit;
+            font-size: 13px;
+            transition: var(--transition-fast);
+        }
+        
+        .genre-btn:hover {
+            background: rgba(28, 38, 61, 1);
+            color: #ffffff;
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+        
+        .genre-btn.active {
+            background: rgba(0, 240, 255, 0.15);
+            color: var(--accent-cyan);
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
         }
         
         .filter-btn {
@@ -217,7 +379,7 @@
             font-weight: 700;
             font-family: inherit;
             font-size: 14px;
-            transition: var(--transition-smooth);
+            transition: var(--transition-fast);
             text-decoration: none;
             display: inline-flex;
             align-items: center;
@@ -237,7 +399,6 @@
             border-color: rgba(255, 255, 255, 0.4);
             box-shadow: 0 4px 20px var(--primary-glow);
         }
-        /* زر العروض المميز باللون الأحمر مع شارة الخصومات */
         
         .offers-btn {
             background: linear-gradient(135deg, #ff3b5c 0%, #b3002d 100%) !important;
@@ -276,7 +437,6 @@
                 transform: scale(1.1);
             }
         }
-        /* قائمة الترتيب المنسدلة */
         
         .sort-select {
             background: rgba(19, 26, 42, 0.9);
@@ -289,7 +449,7 @@
             font-weight: 700;
             outline: none;
             cursor: pointer;
-            transition: var(--transition-smooth);
+            transition: var(--transition-fast);
         }
         
         .sort-select:focus {
@@ -316,7 +476,6 @@
             font-weight: 900;
             border: 1px solid var(--accent-cyan);
         }
-        /* مربع البحث */
         
         .search-container {
             margin-bottom: 25px;
@@ -332,7 +491,7 @@
             font-size: 15px;
             font-family: inherit;
             outline: none;
-            transition: var(--transition-smooth);
+            transition: var(--transition-fast);
         }
         
         #search-input:focus {
@@ -340,12 +499,33 @@
             background: rgba(25, 35, 56, 1);
             box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
         }
-        /* شبكة البطاقات */
+        /* 5. تنسيق تمييز نتائج البحث الفورية (Live Search Highlight) */
+        
+        .search-highlight {
+            background: rgba(0, 240, 255, 0.22);
+            color: var(--accent-cyan);
+            border-bottom: 2px solid var(--accent-cyan);
+            padding: 0 3px;
+            border-radius: 4px;
+            text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+        }
         
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
             gap: 22px;
+        }
+        /* تأثير الانتقال الناعم والسلس عند الفلترة (Staggered Animation) */
+        
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translate3d(0, 18px, 0) scale(0.97);
+            }
+            to {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
         }
         
         .card {
@@ -353,7 +533,7 @@
             border-radius: var(--radius-md);
             padding: 14px;
             text-align: center;
-            transition: var(--transition-smooth);
+            transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
             position: relative;
             border: 1px solid rgba(255, 255, 255, 0.07);
             box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
@@ -361,13 +541,33 @@
             flex-direction: column;
             justify-content: space-between;
             overflow: hidden;
+            animation: cardAppear 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+            will-change: transform, opacity;
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+        /* تأثير الإضاءة التفاعلية مع حركة الماوس (Spotlight Card Glow) */
+        
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient( 280px circle at var(--mouse-x) var(--mouse-y), rgba(0, 240, 255, 0.16), transparent 75%);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .card:hover::after {
+            opacity: 1;
         }
         
         .card:hover {
-            transform: translateY(-5px);
+            transform: translate3d(0, -5px, 0);
             background: var(--surface-hover);
-            border-color: rgba(0, 240, 255, 0.4);
-            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 112, 209, 0.3);
+            border-color: rgba(0, 240, 255, 0.45);
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6), 0 0 16px rgba(0, 112, 209, 0.3);
         }
         
         .game-size-badge {
@@ -383,7 +583,6 @@
             border: 1px solid rgba(255, 200, 59, 0.4);
             z-index: 2;
         }
-        /* شارة السعر على البطاقة */
         
         .game-price-badge {
             background: rgba(0, 240, 255, 0.1);
@@ -395,14 +594,15 @@
             font-weight: 800;
             margin: 6px 0 10px 0;
             display: inline-block;
+            position: relative;
+            z-index: 2;
         }
-        /* زر المفضلة (القلب) على البطاقة */
         
         .wishlist-btn {
             position: absolute;
             top: 22px;
             left: 22px;
-            background: rgba(7, 9, 14, 0.8);
+            background: rgba(7, 9, 14, 0.85);
             border: 1px solid rgba(255, 255, 255, 0.15);
             color: #8e9bb0;
             width: 32px;
@@ -412,7 +612,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            z-index: 2;
+            z-index: 3;
             transition: var(--transition-fast);
             font-size: 14px;
         }
@@ -421,6 +621,7 @@
             background: rgba(255, 0, 120, 0.2);
             color: var(--accent-pink);
             border-color: var(--accent-pink);
+            transform: scale(1.1);
         }
         
         .wishlist-btn.active {
@@ -436,13 +637,15 @@
             overflow: hidden;
             background-color: #0c0f17;
             height: 240px;
+            z-index: 2;
         }
         
         .card img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s ease;
+            transition: transform 0.35s ease;
+            will-change: transform;
         }
         
         .card:hover img {
@@ -457,6 +660,8 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+            position: relative;
+            z-index: 2;
         }
         
         .tag {
@@ -467,6 +672,8 @@
             font-weight: 800;
             margin-bottom: 6px;
             align-self: center;
+            position: relative;
+            z-index: 2;
         }
         
         .tag.ps4 {
@@ -491,6 +698,8 @@
             display: flex;
             gap: 8px;
             margin-top: auto;
+            position: relative;
+            z-index: 2;
         }
         
         button {
@@ -507,13 +716,17 @@
             flex: 1.2;
             font-weight: 800;
             font-size: 13px;
-            transition: var(--transition-fast);
+            transition: transform 0.15s ease, filter 0.15s ease;
             box-shadow: 0 4px 12px rgba(0, 112, 209, 0.3);
         }
         
         button.add-btn:hover {
             transform: translateY(-2px);
-            filter: brightness(1.1);
+            filter: brightness(1.12);
+        }
+        
+        button.add-btn:active {
+            transform: scale(0.95);
         }
         
         button.details-btn {
@@ -547,6 +760,47 @@
             border: 1px solid rgba(0, 240, 255, 0.15);
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
         }
+        /* حركة نبض عداد السلة عند الإضافة */
+        
+        @keyframes badgeBounce {
+            0% {
+                transform: scale(1);
+            }
+            40% {
+                transform: scale(1.45);
+                background: #ffffff;
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .badge-bounce {
+            animation: badgeBounce 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        /* الأيقونة الطائرة نحو السلة */
+        
+        .flying-cart-dot {
+            position: fixed;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--primary));
+            color: #030408;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 900;
+            pointer-events: none;
+            z-index: 100001;
+            box-shadow: 0 0 18px var(--accent-cyan);
+            transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.65s ease;
+            will-change: transform, opacity;
+        }
         
         .cart-item {
             display: flex;
@@ -555,6 +809,7 @@
             padding: 12px 0;
             border-bottom: 1px solid rgba(255, 255, 255, 0.08);
             font-size: 14px;
+            animation: cardAppear 0.25s ease;
         }
         
         .cart-total {
@@ -613,13 +868,15 @@
             color: var(--text-main);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: var(--radius-sm);
-            resize: vertical;
             font-family: inherit;
+            resize: vertical;
             outline: none;
+            transition: var(--transition-fast);
         }
         
         textarea:focus {
             border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.15);
         }
         
         .whatsapp-btn {
@@ -633,7 +890,7 @@
             font-weight: 800;
             margin-top: 15px;
             font-size: 15px;
-            transition: var(--transition-smooth);
+            transition: var(--transition-fast);
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
             display: flex;
             align-items: center;
@@ -644,6 +901,30 @@
         .whatsapp-btn:hover {
             transform: translateY(-2px);
             filter: brightness(1.1);
+        }
+        
+        .share-cart-btn {
+            background: rgba(0, 240, 255, 0.12);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            width: 100%;
+            font-weight: 800;
+            margin-top: 10px;
+            font-size: 14px;
+            transition: var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .share-cart-btn:hover {
+            background: rgba(0, 240, 255, 0.25);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 240, 255, 0.25);
         }
         
         .request-game-section {
@@ -671,15 +952,91 @@
             display: inline-flex;
             margin: 0 auto;
         }
+        /* شريط السلة العائم السريع للأجهزة الذكية (Floating Bottom Cart Bar) */
+        
+        .mobile-floating-cart {
+            display: none;
+            position: fixed;
+            bottom: 14px;
+            left: 14px;
+            right: 14px;
+            background: rgba(12, 18, 32, 0.96);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--accent-cyan);
+            border-radius: var(--radius-md);
+            padding: 12px 16px;
+            z-index: 9998;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 18px rgba(0, 240, 255, 0.25);
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            transform: translateY(130%);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: transform;
+        }
+        
+        .mobile-floating-cart.visible {
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 860px) {
+            .mobile-floating-cart {
+                display: flex;
+            }
+        }
+        
+        .floating-cart-info {
+            display: flex;
+            flex-direction: column;
+            font-size: 13px;
+            cursor: pointer;
+        }
+        
+        .floating-cart-info strong {
+            color: var(--accent-cyan);
+            font-size: 14px;
+        }
+        
+        .floating-cart-info span {
+            color: var(--accent-gold);
+            font-weight: 800;
+            font-size: 12px;
+        }
+        
+        .floating-cart-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .floating-view-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        
+        .floating-wa-btn {
+            background: linear-gradient(135deg, #25D366 0%, #10b981 100%);
+            color: #ffffff;
+            border: none;
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 3px 10px rgba(37, 211, 102, 0.35);
+        }
         /* النافذة المنبثقة (Modal) */
         
         .modal {
             display: none;
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            inset: 0;
             background-color: rgba(7, 9, 14, 0.85);
             z-index: 9999;
             justify-content: center;
@@ -697,14 +1054,46 @@
             position: relative;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
             border: 1px solid rgba(0, 240, 255, 0.25);
+            animation: cardAppear 0.25s ease;
         }
         
-        .modal-content img {
+        .modal-media-wrapper {
+            position: relative;
             width: 100%;
-            max-height: 290px;
-            object-fit: cover;
+            height: 280px;
             border-radius: var(--radius-sm);
+            overflow: hidden;
             background-color: #0c0f17;
+            cursor: pointer;
+        }
+        
+        .modal-media-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .play-trailer-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 112, 209, 0.85);
+            color: #fff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.6);
+            transition: var(--transition-fast);
+        }
+        
+        .modal-media-wrapper:hover .play-trailer-overlay {
+            transform: translate(-50%, -50%) scale(1.1);
+            background: var(--primary);
         }
         
         .modal-content h2 {
@@ -751,42 +1140,42 @@
             border-color: var(--danger-color);
             transform: rotate(90deg);
         }
-        /* تنسيق التنبيهات العصرية (Toast Notifications) */
+        /* تنسيق التنبيهات العصرية */
         
         #toast-container {
             position: fixed;
-            bottom: 25px;
-            left: 25px;
+            bottom: 85px;
+            left: 20px;
             z-index: 100000;
             display: flex;
             flex-direction: column;
             gap: 10px;
+            pointer-events: none;
         }
         
         .toast {
             background: rgba(15, 20, 32, 0.95);
-            backdrop-filter: blur(10px);
             color: #ffffff;
-            padding: 12px 20px;
+            padding: 11px 18px;
             border-radius: var(--radius-sm);
             border: 1px solid var(--accent-cyan);
             box-shadow: 0 5px 20px rgba(0, 240, 255, 0.3);
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
-            animation: slideInLeft 0.3s ease, fadeOut 0.3s ease 2.2s forwards;
+            animation: slideInLeft 0.25s ease, fadeOut 0.25s ease 2s forwards;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
         }
         
         @keyframes slideInLeft {
             from {
                 opacity: 0;
-                transform: translateX(-30px);
+                transform: translate3d(-25px, 0, 0);
             }
             to {
                 opacity: 1;
-                transform: translateX(0);
+                transform: translate3d(0, 0, 0);
             }
         }
         
@@ -796,7 +1185,7 @@
             }
             to {
                 opacity: 0;
-                transform: translateY(10px);
+                transform: translate3d(0, 8px, 0);
             }
         }
     </style>
@@ -804,13 +1193,16 @@
 
 <body>
 
-    <!-- شريط الإعلانات المتحرك العلوي (بالاتجاه المعاكس) -->
+    <!-- 3. طبقة ذرات النيون المتطايرة في الخلفية -->
+    <div class="ambient-particles" id="ambient-particles" aria-hidden="true"></div>
+
+    <!-- شريط الإعلانات المتحرك العلوي -->
     <div class="ticker-bar">
         <div class="ticker-content">
-            <span>🔥 أهلاً بكم في مكتبة ألعاب بلايستيشن (PS Store)</span>
+            <span>🔥 أهلاً بكم في مكتبة ألعاب بلايستيشن الشاملة (PS Store)</span>
             <span>⚡ أقوى عروض وتعديلات ألعاب PS4 و PS3 بأفضل الأسعار</span>
             <span>💬 تواصل معنا مباشرة عبر واتساب لتنفيذ طلبك فوراً</span>
-            <span>⭐ شارك ألعابك المفضلة بسهولة مع أصدقائك عبر روابط مباشرة</span>
+            <span>⭐ شارك ألعابك وسلتك المفضلة بسهولة مع أصدقائك عبر روابط مباشرة</span>
             <span>🏷️ عروض وخصومات حصرية على الألعاب المميزة</span>
             <span>🎮 اكتشف أحدث الألعاب والإصدارات الجديدة أولاً بأول</span>
             <span>📦 استلام سريع من مقر المتجر أو توصيل مباشر إلى باب منزلك</span>
@@ -821,6 +1213,9 @@
     </div>
 
     <header>
+        <button id="gaming-mode-toggle" class="gaming-mode-btn" onclick="toggleGamingMode()" title="تفعيل/إيقاف وضع الجيمنج الغامر">
+            <span>🌌</span> <span id="gaming-mode-text">وضع الجيمنج</span>
+        </button>
         <h1>🎮 PS STORE</h1>
         <p class="creator">(created by ahmed ehab)</p>
     </header>
@@ -839,7 +1234,6 @@
                     <button id="btn-PS3" class="filter-btn" onclick="filterGames('PS3')">ألعاب PS3</button>
                     <button id="btn-Favorites" class="filter-btn" onclick="filterGames('Favorites')">⭐ المفضلة</button>
 
-                    <!-- زر عروض باللون الأحمر وشارة الخصومات -->
                     <button id="btn-Offers" class="filter-btn offers-btn" onclick="filterGames('Offers')">
                         <span class="offer-badge">خصومات 🔥</span>
                         عروض 🏷️
@@ -858,16 +1252,54 @@
                 </select>
             </div>
 
+            <!-- شريط التصنيفات الفرعية (Genres) -->
+            <div class="genre-filter-bar" id="genre-bar">
+                <span style="color: var(--text-muted); font-size: 13px; font-weight: 700; margin-left: 5px;">التصنيف:</span>
+                <button id="genre-الكل" class="genre-btn active" onclick="filterGenre('الكل')">الكل</button>
+                <button id="genre-أكشن" class="genre-btn" onclick="filterGenre('أكشن')">أكشن</button>
+                <button id="genre-رياضة" class="genre-btn" onclick="filterGenre('رياضة')">رياضة</button>
+                <button id="genre-سباقات" class="genre-btn" onclick="filterGenre('سباقات')">سباقات</button>
+                <button id="genre-رعب" class="genre-btn" onclick="filterGenre('رعب')">رعب</button>
+                <button id="genre-مغامرات" class="genre-btn" onclick="filterGenre('مغامرات')">مغامرات</button>
+                <button id="genre-قتال" class="genre-btn" onclick="filterGenre('قتال')">قتال</button>
+            </div>
+
             <div class="search-container" id="search-box-wrapper">
                 <input type="text" id="search-input" placeholder="🔍 ابحث عن اسم اللعبة أو العرض هنا..." oninput="renderGames()">
             </div>
 
-            <div class="grid" id="games-grid">
-            </div>
+            <div class="grid" id="games-grid"></div>
         </div>
 
-        <div class="cart-section">
-            <h2 class="section-title" style="margin-bottom: 15px;">🛒 سلة المشتريات</h2>
+        <div class="cart-section" id="main-cart-section">
+            <h2 class="section-title" style="margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <span>🛒 سلة المشتريات</span>
+                <div style="display: flex; gap: 8px; align-items: center;">
+                    <span id="cart-count-badge" style="background: var(--accent-cyan); color: var(--bg); font-size: 13px; padding: 2px 10px; border-radius: 12px; font-weight: 900; box-shadow: 0 0 10px rgba(0,240,255,0.4); display: inline-block;">0</span>
+                    <button onclick="clearCart()" style="background: rgba(255,59,92,0.15); color: var(--danger-color); border: 1px solid rgba(255,59,92,0.3); padding: 2px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;" title="تفريغ السلة بالكامل">تفريغ 🗑️</button>
+                </div>
+            </h2>
+
+            <!-- حاسبة مساحة الهارد ديسك مع خصم 30 جيجا أمان -->
+            <div style="margin-bottom: 20px; background: rgba(0,0,0,0.3); padding: 12px; border-radius: var(--radius-sm); border: 1px solid rgba(255,255,255,0.06);">
+                <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px; color: var(--text-muted);">💾 مساحة الهارد ديسك (محجوز 30GB أمان):</label>
+                <select id="hdd-total-size" class="sort-select" style="width: 100%; padding: 6px 10px; font-size: 13px;" onchange="updateCartUI()">
+                    <option value="500">500 جيجا (المتاح الاستخدام: 470 GB)</option>
+                    <option value="1000" selected>1 تيرابايت / 1000 جيجا (المتاح: 970 GB)</option>
+                    <option value="2000">2 تيرابايت / 2000 جيجا (المتاح: 1970 GB)</option>
+                </select>
+                <div style="margin-top: 10px;">
+                    <div style="display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">
+                        <span id="hdd-used-text">المستخدم: 0 GB</span>
+                        <span id="hdd-free-text">المتبقي: 970 GB</span>
+                    </div>
+                    <div style="width: 100%; background: rgba(255,255,255,0.1); height: 8px; border-radius: 4px; overflow: hidden;">
+                        <div id="hdd-progress-bar" style="width: 0%; background: var(--accent-cyan); height: 100%; transition: width 0.3s ease;"></div>
+                    </div>
+                    <div id="hdd-warning" style="font-size: 11px; color: var(--danger-color); margin-top: 4px; display: none;">⚠️ تحذير: مساحة الألعاب تجاوزت المساحة المتاحة للاستخدام الآمن!</div>
+                </div>
+            </div>
+
             <div id="cart-items">
                 <p style="color: var(--text-muted); font-size: 14px;">السلة فارغة حالياً.</p>
             </div>
@@ -888,6 +1320,7 @@
             </div>
 
             <button class="whatsapp-btn" onclick="sendToWhatsApp()">إتمام الطلب عبر واتساب 💬</button>
+            <button class="share-cart-btn" onclick="shareCartLink()">مشاركة السلة كرابط 🔗</button>
         </div>
 
         <div class="request-game-section">
@@ -896,11 +1329,28 @@
         </div>
     </div>
 
-    <!-- نافذة التفاصيل (Modal) -->
+    <!-- شريط السلة العائم السريع للأجهزة الذكية -->
+    <div id="mobile-floating-cart" class="mobile-floating-cart">
+        <div class="floating-cart-info" onclick="scrollToCart()">
+            <strong id="floating-cart-count">🛒 0 ألعاب في السلة</strong>
+            <span id="floating-cart-total">الإجمالي: 0 ج.م</span>
+        </div>
+        <div class="floating-cart-actions">
+            <button class="floating-view-btn" onclick="scrollToCart()">السلة ↑</button>
+            <button class="floating-wa-btn" onclick="sendToWhatsApp()">واتساب 💬</button>
+        </div>
+    </div>
+
+    <!-- نافذة التفاصيل (Modal) مع معاينة فيديو التريلر التفاعلي -->
     <div id="details-modal" class="modal">
         <div class="modal-content">
             <button class="close-btn" onclick="closeDetails()">✕</button>
-            <img id="modal-img" src="" alt="">
+            <div id="modal-media-area">
+                <div class="modal-media-wrapper" id="media-preview-box" onclick="launchTrailerInModal()">
+                    <img id="modal-img" src="" alt="">
+                    <div class="play-trailer-overlay">▶</div>
+                </div>
+            </div>
             <h2 id="modal-title"></h2>
             <div style="margin: 8px 0; display: flex; justify-content: center; gap: 8px; align-items: center; flex-wrap: wrap;">
                 <span id="modal-tag" class="tag"></span>
@@ -916,11 +1366,156 @@
     </div>
 
     <script>
-        const myWhatsAppNumber = "201121347052"; // رقم واتساب المتجر (بدون + أو 00)
+        const myWhatsAppNumber = "201121347052";
         let currentPlatform = 'All';
+        let currentGenre = 'الكل';
         let favorites = JSON.parse(localStorage.getItem('ps_favorites')) || [];
+        let cart = JSON.parse(localStorage.getItem('ps_cart')) || [];
+        let currentModalGameName = "";
+        let isMainCartVisible = false;
 
-        // قائمة العروض الخاصة تبحث في مجلد images بالأسماء: offer_2001.jpg, offer_2002.jpg, offer_2003.jpg
+        // 3. توليد 14 ذرة نيون خفيفة جداً بدون استهلاك للمعالج
+        function initAmbientParticles() {
+            const container = document.getElementById('ambient-particles');
+            if (!container) return;
+            const fragment = document.createDocumentFragment();
+            const count = window.innerWidth <= 600 ? 8 : 14;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('span');
+                p.className = 'particle';
+                const size = (i % 3) + 2.5; // 2.5px - 4.5px
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${(i * (100 / count)) + (Math.random() * 4)}%`;
+                p.style.animationDuration = `${13 + (i % 7) * 2.2}s`;
+                p.style.animationDelay = `-${(i * 1.7)}s`;
+                p.style.setProperty('--drift-x', `${(i % 2 === 0 ? 1 : -1) * (15 + (i % 4) * 10)}px`);
+                fragment.appendChild(p);
+            }
+            container.appendChild(fragment);
+        }
+
+        // 5. دالة تمييز الحروف المطابقة في نتائج البحث بأمان وسلاسة
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, tag => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
+            }[tag]));
+        }
+
+        function highlightSearchMatch(text, query) {
+            const safeText = escapeHTML(text);
+            if (!query) return safeText;
+            const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const regex = new RegExp(`(${escapedQuery})`, 'gi');
+            return safeText.replace(regex, '<span class="search-highlight">$1</span>');
+        }
+
+        // توحيد سياق الصوت لمنع أي تباطؤ عند الضغط المتكرر
+        let sharedAudioCtx = null;
+
+        function playSound(type = 'click') {
+            try {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContext) return;
+                if (!sharedAudioCtx) sharedAudioCtx = new AudioContext();
+                if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume();
+
+                const osc = sharedAudioCtx.createOscillator();
+                const gain = sharedAudioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(sharedAudioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, sharedAudioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(800, sharedAudioCtx.currentTime + 0.035);
+                    gain.gain.setValueAtTime(0.06, sharedAudioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.035);
+                    osc.start();
+                    osc.stop(sharedAudioCtx.currentTime + 0.035);
+                } else if (type === 'add') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, sharedAudioCtx.currentTime);
+                    osc.frequency.setValueAtTime(659.25, sharedAudioCtx.currentTime + 0.07);
+                    gain.gain.setValueAtTime(0.1, sharedAudioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.001, sharedAudioCtx.currentTime + 0.18);
+                    osc.start();
+                    osc.stop(sharedAudioCtx.currentTime + 0.18);
+                }
+            } catch (e) {}
+        }
+
+        // تفعيل/إيقاف وضع الجيمنج الغامر
+        function toggleGamingMode() {
+            playSound('click');
+            const isActive = document.body.classList.toggle('gaming-mode');
+            const btn = document.getElementById('gaming-mode-toggle');
+            const txt = document.getElementById('gaming-mode-text');
+            if (btn) btn.classList.toggle('active', isActive);
+            if (txt) txt.innerText = isActive ? 'وضع الجيمنج: مفعل' : 'وضع الجيمنج';
+            localStorage.setItem('ps_gaming_mode', isActive ? '1' : '0');
+            showToast(isActive ? "تم تفعيل وضع الجيمنج الغامر 🌌" : "تم العودة للوضع القياسي");
+        }
+
+        // تأثير الإضاءة التفاعلية مع حركة الماوس بأداء فائق (Event Delegation + rAF)
+        const gamesGridEl = document.getElementById('games-grid');
+        let rafPending = false;
+        if (gamesGridEl) {
+            gamesGridEl.addEventListener('pointermove', (e) => {
+                if (rafPending) return;
+                const card = e.target.closest('.card');
+                if (!card) return;
+                rafPending = true;
+                requestAnimationFrame(() => {
+                    const rect = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+                    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+                    rafPending = false;
+                });
+            }, {
+                passive: true
+            });
+        }
+
+        // تأثير الأيقونة الطائرة نحو السلة + نبض العداد
+        function triggerFlyToCartAnimation(sourceBtn) {
+            const badge = document.getElementById('cart-count-badge');
+            if (badge) {
+                badge.classList.remove('badge-bounce');
+                void badge.offsetWidth;
+                badge.classList.add('badge-bounce');
+            }
+
+            if (!sourceBtn) return;
+            const startRect = sourceBtn.getBoundingClientRect();
+            const targetEl = window.innerWidth <= 860 ?
+                document.getElementById('mobile-floating-cart') :
+                badge;
+            if (!targetEl) return;
+
+            const endRect = targetEl.getBoundingClientRect();
+            const dot = document.createElement('div');
+            dot.className = 'flying-cart-dot';
+            dot.innerText = '+1';
+            dot.style.left = `${startRect.left + startRect.width / 2 - 14}px`;
+            dot.style.top = `${startRect.top + startRect.height / 2 - 14}px`;
+            document.body.appendChild(dot);
+
+            requestAnimationFrame(() => {
+                const deltaX = (endRect.left + endRect.width / 2) - (startRect.left + startRect.width / 2);
+                const deltaY = (endRect.top + endRect.height / 2) - (startRect.top + startRect.height / 2);
+                dot.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0) scale(0.35)`;
+                dot.style.opacity = '0';
+            });
+
+            setTimeout(() => dot.remove(), 660);
+        }
+
+        // قائمة العروض الخاصة
         const offersList = [{
             id: 9999,
             name: "عرض ال500",
@@ -937,25 +1532,29 @@
             description: "تعديلة + باقة العاب كاملة من اختيارك "
         }];
 
-        // دالة حاسبة السعر القائمة على نوع الجهاز والحجم (ألعاب PS4 > 10GB = 50 ج.م، الأقل = 30 ج.م، ألعاب PS3 = 20 ج.م)
         function calculateGamePrice(platform, sizeStr) {
-            if (platform === "PS3") {
-                return 20;
-            }
+            if (platform === "PS3") return 20;
             if (platform === "PS4") {
                 let sizeVal = parseFloat(sizeStr);
-                if (sizeStr && sizeStr.toUpperCase().includes("MB")) {
-                    sizeVal = sizeVal / 1024;
-                }
+                if (sizeStr && sizeStr.toUpperCase().includes("MB")) sizeVal = sizeVal / 1024;
                 if (isNaN(sizeVal)) sizeVal = 0;
                 return sizeVal > 10 ? 50 : 30;
             }
             return 30;
         }
 
-        const rawGamesList = [
-            // --- ألعاب PS4 ---
-            {
+        function getGameGenre(game) {
+            const name = game.name.toLowerCase();
+            if (name.includes('pes') || name.includes('fc') || name.includes('fifa') || name.includes('2k') || name.includes('tennis') || name.includes('ufc') || name.includes('basketball')) return 'رياضة';
+            if (name.includes('dirt') || name.includes('speed') || name.includes('blur') || name.includes('race') || name.includes('grid') || name.includes('moto') || name.includes('taxi')) return 'سباقات';
+            if (name.includes('mortal') || name.includes('tekken') || name.includes('injustice') || name.includes('dragon ball') || name.includes('naruto') || name.includes('brawlhalla') || name.includes('street fighter')) return 'قتال';
+            if (name.includes('resident evil') || name.includes('evil within') || name.includes('outlast') || name.includes('forest') || name.includes('dead')) return 'رعب';
+            if (name.includes('spider') || name.includes('god of war') || name.includes('uncharted') || name.includes('tomb raider') || name.includes('assassin') || name.includes('batman') || name.includes('mario') || name.includes('crash') || name.includes('sonic')) return 'مغامرات';
+            return 'أكشن';
+        }
+
+        // قائمة الألعاب الكاملة
+        const rawGamesList = [{
                 id: 1,
                 name: "The Last of Us Part II",
                 platform: "PS4",
@@ -2556,29 +3155,28 @@
             }
         ];
 
-        // توليد الأسعار الديناميكية لكافة الألعاب بناءً على الحجم والجهاز
         const gamesList = rawGamesList.map(game => ({
             ...game,
-            price: calculateGamePrice(game.platform, game.size)
+            price: calculateGamePrice(game.platform, game.size),
+            genre: getGameGenre(game)
         }));
 
-        let cart = [];
-
-        // دالة التنبيهات العصرية Toast
         function showToast(message) {
             const container = document.getElementById('toast-container');
+            if (!container) return;
+            if (container.children.length > 2) {
+                container.firstChild.remove();
+            }
             const toast = document.createElement('div');
             toast.className = 'toast';
             toast.innerHTML = `✨ ${message}`;
             container.appendChild(toast);
-            setTimeout(() => {
-                toast.remove();
-            }, 2500);
+            setTimeout(() => toast.remove(), 2250);
         }
 
-        // دالة المفضلة المحسنة السريعة
         function toggleFavorite(id, event) {
             if (event) event.stopPropagation();
+            playSound('click');
             const index = favorites.indexOf(id);
             const btn = event.currentTarget;
 
@@ -2603,17 +3201,21 @@
             const searchBoxWrapper = document.getElementById('search-box-wrapper');
             const sortSelect = document.getElementById('sort-select');
             const sectionMainTitle = document.getElementById('section-main-title');
+            const genreBar = document.getElementById('genre-bar');
 
             if (!grid) return;
             grid.innerHTML = '';
+            const fragment = document.createDocumentFragment();
+
+            const searchInput = document.getElementById('search-input');
+            const rawSearchQuery = searchInput ? searchInput.value.trim() : '';
+            const searchQuery = rawSearchQuery.toLowerCase();
 
             if (currentPlatform === 'Offers') {
+                if (genreBar) genreBar.style.display = 'none';
                 if (searchBoxWrapper) searchBoxWrapper.style.display = 'block';
                 if (sortSelect) sortSelect.style.display = 'block';
                 if (sectionMainTitle) sectionMainTitle.innerHTML = '🎁 عروض المتجر الخاصة';
-
-                const searchInput = document.getElementById('search-input');
-                const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
 
                 let filteredOffers = offersList.filter(offer => offer.name.toLowerCase().includes(searchQuery));
 
@@ -2622,37 +3224,38 @@
                     return;
                 }
 
-                filteredOffers.forEach(offer => {
+                filteredOffers.forEach((offer, idx) => {
                     const localOfferImagePath = `images/offer_${offer.id}.jpg`;
                     const isFav = favorites.includes(offer.id);
-
-                    const card = `
-                        <div class="card">
-                            <span class="game-size-badge">🏷️ ${offer.size}</span>
-                            <button class="wishlist-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(${offer.id}, event)" title="إضافة للمفضلة">♥</button>
-                            <div class="card-img-wrapper" onclick="showDetailsModal(true, ${offer.id})" style="cursor: pointer;">
-                                <img src="${localOfferImagePath}" alt="${offer.name}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/200x250/2d121b/ffffff?text=${encodeURIComponent(offer.name)}'">
-                            </div>
-                            <h3 class="card-title">${offer.name}</h3>
-                            <span class="tag offer">عروض خاصة</span>
-                            <div class="game-price-badge">💵 ${offer.price} ج.م</div>
-                            <div class="btn-container">
-                                <button class="add-btn" onclick="addToCartOffer(${offer.id})">أضف للسلة</button>
-                                <button class="details-btn" onclick="showDetailsModal(true, ${offer.id})">تفاصيل</button>
-                            </div>
+                    const highlightedName = highlightSearchMatch(offer.name, rawSearchQuery);
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.style.animationDelay = `${Math.min(idx * 25, 250)}ms`;
+                    card.innerHTML = `
+                        <span class="game-size-badge">🏷️ ${offer.size}</span>
+                        <button class="wishlist-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(${offer.id}, event)" title="إضافة للمفضلة">♥</button>
+                        <div class="card-img-wrapper" onclick="showDetailsModal(true, ${offer.id})" style="cursor: pointer;">
+                            <img src="${localOfferImagePath}" alt="${escapeHTML(offer.name)}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/200x250/2d121b/ffffff?text=${encodeURIComponent(offer.name)}'">
+                        </div>
+                        <h3 class="card-title">${highlightedName}</h3>
+                        <span class="tag offer">عروض خاصة</span>
+                        <div class="game-price-badge">💵 ${offer.price} ج.م</div>
+                        <div class="btn-container">
+                            <button class="add-btn" onclick="playSound('add'); addToCartOffer(${offer.id}, this)">أضف للسلة</button>
+                            <button class="details-btn" onclick="playSound('click'); showDetailsModal(true, ${offer.id})">تفاصيل</button>
                         </div>
                     `;
-                    grid.innerHTML += card;
+                    fragment.appendChild(card);
                 });
+                grid.appendChild(fragment);
                 return;
             } else {
+                if (genreBar) genreBar.style.display = 'flex';
                 if (searchBoxWrapper) searchBoxWrapper.style.display = 'block';
                 if (sortSelect) sortSelect.style.display = 'block';
-                if (sectionMainTitle) sectionMainTitle.innerHTML = '🕹️ قائمة الألعاب';
+                if (sectionMainTitle) sectionMainTitle.innerHTML = currentPlatform === 'Favorites' ? '⭐ الألعاب المفضلة' : '🕹️ قائمة الألعاب';
             }
 
-            const searchInput = document.getElementById('search-input');
-            const searchQuery = searchInput ? searchInput.value.toLowerCase().trim() : '';
             const sortValue = sortSelect.value;
 
             let filteredGames = gamesList.filter(game => {
@@ -2662,56 +3265,63 @@
                 } else if (currentPlatform !== 'All') {
                     matchesPlatform = (game.platform === currentPlatform);
                 }
+
+                let matchesGenre = true;
+                if (currentGenre !== 'الكل') {
+                    matchesGenre = (game.genre === currentGenre);
+                }
+
                 const matchesSearch = game.name.toLowerCase().includes(searchQuery);
-                return matchesPlatform && matchesSearch;
+                return matchesPlatform && matchesGenre && matchesSearch;
             });
 
-            // تطبيق الترتيب (Sorting)
-            if (sortValue === 'name-asc') {
-                filteredGames.sort((a, b) => a.name.localeCompare(b.name));
-            } else if (sortValue === 'name-desc') {
-                filteredGames.sort((a, b) => b.name.localeCompare(a.name));
-            } else if (sortValue === 'price-asc') {
-                filteredGames.sort((a, b) => a.price - b.price);
-            } else if (sortValue === 'price-desc') {
-                filteredGames.sort((a, b) => b.price - a.price);
-            }
+            if (sortValue === 'name-asc') filteredGames.sort((a, b) => a.name.localeCompare(b.name));
+            else if (sortValue === 'name-desc') filteredGames.sort((a, b) => b.name.localeCompare(a.name));
+            else if (sortValue === 'price-asc') filteredGames.sort((a, b) => a.price - b.price);
+            else if (sortValue === 'price-desc') filteredGames.sort((a, b) => b.price - a.price);
 
             if (filteredGames.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-muted); padding: 30px; text-align: center; grid-column: 1/-1;">لا توجد ألعاب تطابق بحثك حالياً.</p>';
+                grid.innerHTML = '<p style="color: var(--text-muted); padding: 30px; text-align: center; grid-column: 1/-1;">لا توجد ألعاب تطابق بحثك أو تصنيفك الحالي.</p>';
                 return;
             }
 
-            filteredGames.forEach(game => {
+            filteredGames.forEach((game, idx) => {
                 const tagClass = game.platform.toLowerCase();
                 const localImagePath = `images/${game.id}.jpg`;
                 const gameSize = game.size || "غير محدد";
                 const gamePrice = game.price ? `${game.price} ج.م` : "غير محدد";
                 const isFav = favorites.includes(game.id);
+                const highlightedName = highlightSearchMatch(game.name, rawSearchQuery);
 
-                const card = `
-                    <div class="card">
-                        <span class="game-size-badge">💾 ${gameSize}</span>
-                        <button class="wishlist-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(${game.id}, event)" title="إضافة للمفضلة">♥</button>
-                        <div class="card-img-wrapper" onclick="showDetailsModal(false, ${game.id})" style="cursor: pointer;">
-                            <img src="${localImagePath}" alt="${game.name}" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/200x250/1e232d/ffffff?text=${encodeURIComponent(game.name)}'">
-                        </div>
-                        <h3 class="card-title">${game.name}</h3>
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.style.animationDelay = `${Math.min(idx * 22, 300)}ms`;
+                card.innerHTML = `
+                    <span class="game-size-badge">💾 ${gameSize}</span>
+                    <button class="wishlist-btn ${isFav ? 'active' : ''}" onclick="toggleFavorite(${game.id}, event)" title="إضافة للمفضلة">♥</button>
+                    <div class="card-img-wrapper" onclick="playSound('click'); showDetailsModal(false, ${game.id})" style="cursor: pointer;">
+                        <img src="${localImagePath}" alt="${escapeHTML(game.name)}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://placehold.co/200x250/1e232d/ffffff?text=${encodeURIComponent(game.name)}'">
+                    </div>
+                    <h3 class="card-title">${highlightedName}</h3>
+                    <div style="display: flex; gap: 4px; justify-content: center; margin-bottom: 6px; flex-wrap: wrap;">
                         <span class="tag ${tagClass}">${game.platform}</span>
-                        <div class="game-price-badge">💵 ${gamePrice}</div>
-                        <div class="btn-container">
-                            <button class="add-btn" onclick="addToCart(${game.id})">أضف للسلة</button>
-                            <button class="details-btn" onclick="showDetailsModal(false, ${game.id})">تفاصيل</button>
-                        </div>
+                    </div>
+                    <div class="game-price-badge">💵 ${gamePrice}</div>
+                    <div class="btn-container">
+                        <button class="add-btn" onclick="playSound('add'); addToCart(${game.id}, this)">أضف للسلة</button>
+                        <button class="details-btn" onclick="playSound('click'); showDetailsModal(false, ${game.id})">تفاصيل</button>
                     </div>
                 `;
-                grid.innerHTML += card;
+                fragment.appendChild(card);
             });
+
+            grid.appendChild(fragment);
         }
 
         function showDetailsModal(isOffer, id) {
             let item = isOffer ? offersList.find(o => o.id === id) : gamesList.find(g => g.id === id);
             if (item) {
+                currentModalGameName = item.name;
                 const modal = document.getElementById('details-modal');
                 const modalImg = document.getElementById('modal-img');
                 const modalTitle = document.getElementById('modal-title');
@@ -2733,7 +3343,7 @@
 
                 if (modalTitle) modalTitle.innerText = item.name;
                 if (modalTag) {
-                    modalTag.innerText = isOffer ? "عرض خاص" : item.platform;
+                    modalTag.innerText = isOffer ? "عرض خاص" : `${item.platform}`;
                     modalTag.className = isOffer ? "tag offer" : `tag ${item.platform.toLowerCase()}`;
                 }
                 if (modalSize) modalSize.innerText = isOffer ? `🏷️ ${item.size}` : `💾 ${item.size || 'غير محدد'}`;
@@ -2741,34 +3351,16 @@
                 if (modalDesc) modalDesc.innerText = item.description || "لا تتوفر تفاصيل إضافية.";
 
                 if (modalAddBtn) {
-                    if (isOffer) {
-                        modalAddBtn.setAttribute('onclick', `addToCartOffer(${item.id}); closeDetails();`);
-                    } else {
-                        modalAddBtn.setAttribute('onclick', `addToCart(${item.id}); closeDetails();`);
-                    }
+                    modalAddBtn.setAttribute('onclick', `playSound('add'); ${isOffer ? `addToCartOffer(${item.id}, this)` : `addToCart(${item.id}, this)`}; closeDetails();`);
                 }
 
                 if (modalShareBtn) {
                     modalShareBtn.onclick = function() {
+                        playSound('click');
                         const baseUrl = window.location.href.split('#')[0];
                         const shareLink = `${baseUrl}#${isOffer ? 'offer' : 'game'}=${item.id}`;
-
                         if (navigator.clipboard) {
-                            navigator.clipboard.writeText(shareLink).then(() => {
-                                showToast("تم نسخ الرابط المباشر بنجاح! 🔗");
-                            });
-                        } else {
-                            const textArea = document.createElement("textarea");
-                            textArea.value = shareLink;
-                            document.body.appendChild(textArea);
-                            textArea.select();
-                            try {
-                                document.execCommand('copy');
-                                showToast("تم نسخ الرابط المباشر بنجاح! 🔗");
-                            } catch (err) {
-                                showToast("عذراً، فشل نسخ الرابط");
-                            }
-                            document.body.removeChild(textArea);
+                            navigator.clipboard.writeText(shareLink).then(() => showToast("تم نسخ الرابط المباشر بنجاح! 🔗"));
                         }
                     };
                 }
@@ -2777,7 +3369,14 @@
             }
         }
 
+        function launchTrailerInModal() {
+            playSound('click');
+            const query = encodeURIComponent(currentModalGameName + " PS4 gameplay trailer");
+            window.open(`https://www.youtube.com/results?search_query=${query}`, '_blank');
+        }
+
         function closeDetails() {
+            playSound('click');
             const modal = document.getElementById('details-modal');
             if (modal) modal.style.display = 'none';
             if (window.location.hash) {
@@ -2787,12 +3386,11 @@
 
         window.onclick = function(event) {
             const modal = document.getElementById('details-modal');
-            if (event.target === modal) {
-                closeDetails();
-            }
+            if (event.target === modal) closeDetails();
         }
 
         function filterGames(platform) {
+            playSound('click');
             currentPlatform = platform;
             const buttons = document.querySelectorAll('.filter-btn');
             buttons.forEach(btn => {
@@ -2803,22 +3401,40 @@
             renderGames();
         }
 
-        function addToCart(id) {
+        function filterGenre(genre) {
+            playSound('click');
+            currentGenre = genre;
+            const genreBtns = document.querySelectorAll('.genre-btn');
+            genreBtns.forEach(btn => btn.classList.remove('active'));
+            const activeGenreBtn = document.getElementById('genre-' + genre);
+            if (activeGenreBtn) activeGenreBtn.classList.add('active');
+            renderGames();
+        }
+
+        function saveCartToLocalStorage() {
+            localStorage.setItem('ps_cart', JSON.stringify(cart));
+        }
+
+        function addToCart(id, btnEl) {
             const game = gamesList.find(g => g.id === id);
             if (!cart.find(item => item.id === id)) {
                 cart.push(game);
+                saveCartToLocalStorage();
                 updateCartUI();
+                triggerFlyToCartAnimation(btnEl);
                 showToast(`تمت إضافة "${game.name}" إلى السلة 🛒`);
             } else {
                 showToast("هذه اللعبة موجودة بالفعل في السلة!");
             }
         }
 
-        function addToCartOffer(id) {
+        function addToCartOffer(id, btnEl) {
             const offer = offersList.find(o => o.id === id);
             if (!cart.find(item => item.id === id)) {
                 cart.push(offer);
+                saveCartToLocalStorage();
                 updateCartUI();
+                triggerFlyToCartAnimation(btnEl);
                 showToast(`تمت إضافة العرض "${offer.name}" إلى السلة 🛒`);
             } else {
                 showToast("هذا العرض موجود بالفعل في السلة!");
@@ -2826,32 +3442,107 @@
         }
 
         function removeFromCart(id) {
+            playSound('click');
             cart = cart.filter(item => item.id !== id);
+            saveCartToLocalStorage();
             updateCartUI();
             showToast("تم إزالة العنصر من السلة");
+        }
+
+        function clearCart() {
+            if (cart.length === 0) return;
+            playSound('click');
+            if (confirm("هل أنت متأكد من تفريغ السلة بالكامل؟")) {
+                cart = [];
+                saveCartToLocalStorage();
+                updateCartUI();
+                showToast("تم تفريغ السلة بالكامل");
+            }
+        }
+
+        function scrollToCart() {
+            playSound('click');
+            const cartSection = document.getElementById('main-cart-section');
+            if (cartSection) {
+                cartSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function updateFloatingCartBar(totalPrice) {
+            const floatingBar = document.getElementById('mobile-floating-cart');
+            const countText = document.getElementById('floating-cart-count');
+            const totalText = document.getElementById('floating-cart-total');
+
+            if (!floatingBar) return;
+
+            if (countText) countText.innerText = `🛒 ${cart.length} عناصر في السلة`;
+            if (totalText) totalText.innerText = `الإجمالي: ${totalPrice} ج.م`;
+
+            if (cart.length > 0 && !isMainCartVisible) {
+                floatingBar.classList.add('visible');
+            } else {
+                floatingBar.classList.remove('visible');
+            }
+        }
+
+        function shareCartLink() {
+            playSound('click');
+            if (cart.length === 0) {
+                showToast("السلة فارغة! أضف ألعاباً أولاً لمشاركتها 🛒");
+                return;
+            }
+            const ids = cart.map(item => item.id).join(',');
+            const baseUrl = window.location.href.split('#')[0];
+            const shareUrl = `${baseUrl}#cart=${ids}`;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(shareUrl).then(() => {
+                    showToast("تم نسخ رابط السلة! أرسله لأصدقائك الآن 🔗");
+                }).catch(() => {
+                    prompt("انسخ رابط السلة التالي لمشاركته:", shareUrl);
+                });
+            } else {
+                prompt("انسخ رابط السلة التالي لمشاركته:", shareUrl);
+            }
+        }
+
+        function parseSizeToGB(sizeStr) {
+            if (!sizeStr) return 0;
+            let s = sizeStr.toString().toLowerCase().trim();
+            let num = parseFloat(s);
+            if (isNaN(num)) return 0;
+            if (s.includes('mb')) return num / 1024;
+            return num;
         }
 
         function updateCartUI() {
             const cartContainer = document.getElementById('cart-items');
             const totalContainer = document.getElementById('cart-total-container');
+            const countBadge = document.getElementById('cart-count-badge');
+
+            if (countBadge) countBadge.innerText = cart.length;
             if (!cartContainer) return;
 
             if (cart.length === 0) {
                 cartContainer.innerHTML = '<p style="color: var(--text-muted); font-size: 14px;">السلة فارغة حالياً.</p>';
                 if (totalContainer) totalContainer.innerHTML = '';
+                updateHDDCalculator(0);
+                updateFloatingCartBar(0);
                 return;
             }
 
             cartContainer.innerHTML = '';
             let totalPrice = 0;
+            let totalSizeGB = 0;
 
             cart.forEach(item => {
                 totalPrice += item.price || 0;
+                totalSizeGB += parseSizeToGB(item.size);
                 let detailsText = item.platform === 'عروض' ? `🏷️ ${item.size}` : `💾 ${item.size}`;
                 cartContainer.innerHTML += `
                     <div class="cart-item">
                         <div>
-                            <strong>${item.name}</strong><br>
+                            <strong>${escapeHTML(item.name)}</strong><br>
                             <span style="color: var(--accent-gold); font-size: 12px;">${detailsText} | 💵 ${item.price} ج.م</span>
                         </div>
                         <span class="remove-icon" onclick="removeFromCart(${item.id})">✕</span>
@@ -2867,6 +3558,35 @@
                     </div>
                 `;
             }
+
+            updateHDDCalculator(totalSizeGB);
+            updateFloatingCartBar(totalPrice);
+        }
+
+        function updateHDDCalculator(usedGB) {
+            const hddSelect = document.getElementById('hdd-total-size');
+            const totalHDD = hddSelect ? parseFloat(hddSelect.value) : 1000;
+            const reservedBuffer = 30;
+            const usableHDD = Math.max(0, totalHDD - reservedBuffer);
+
+            const usedText = document.getElementById('hdd-used-text');
+            const freeText = document.getElementById('hdd-free-text');
+            const progressBar = document.getElementById('hdd-progress-bar');
+            const warningBox = document.getElementById('hdd-warning');
+
+            const remainingUsable = Math.max(0, usableHDD - usedGB);
+            let percent = (usedGB / usableHDD) * 100;
+            if (percent > 100) percent = 100;
+
+            if (usedText) usedText.innerText = `المستخدم: ${usedGB.toFixed(1)} GB`;
+            if (freeText) freeText.innerText = `المتبقي الآمن: ${remainingUsable.toFixed(1)} GB`;
+            if (progressBar) {
+                progressBar.style.width = `${percent}%`;
+                progressBar.style.backgroundColor = usedGB > usableHDD ? 'var(--danger-color)' : 'var(--accent-cyan)';
+            }
+            if (warningBox) {
+                warningBox.style.display = usedGB > usableHDD ? 'block' : 'none';
+            }
         }
 
         function toggleAddress() {
@@ -2880,6 +3600,7 @@
         }
 
         function sendToWhatsApp() {
+            playSound('click');
             if (cart.length === 0) {
                 showToast("برجاء اختيار عنصر واحد على الأقل لإتمام الطلب!");
                 return;
@@ -2910,6 +3631,7 @@
                 const addressText = addressElement ? addressElement.value.trim() : "";
                 if (addressText === "") {
                     showToast("برجاء كتابة العنوان بالتفصيل!");
+                    scrollToCart();
                     return;
                 }
                 message += `\n*طريقة الاستلام:* توصيل 🚚\n*العنوان:* ${addressText}`;
@@ -2920,27 +3642,63 @@
         }
 
         function requestMissingGame() {
+            playSound('click');
             const message = "*مرحباً، كنت أبحث عن لعبة غير موجودة في المتجر وأريد أن أطلب توفيرها لي:* \n\n (اكتب اسم اللعبة هنا: )";
             const encodedMessage = encodeURIComponent(message);
             window.open(`https://wa.me/${myWhatsAppNumber}?text=${encodedMessage}`, '_blank');
         }
 
-        // فحص الرابط عند تحميل الصفحة إذا كان يحتوي على رابط مباشر للعبة أو عرض لتفتحه تلقائياً
         window.addEventListener('DOMContentLoaded', () => {
+            initAmbientParticles();
+
+            if (localStorage.getItem('ps_gaming_mode') === '1') {
+                document.body.classList.add('gaming-mode');
+                const btn = document.getElementById('gaming-mode-toggle');
+                const txt = document.getElementById('gaming-mode-text');
+                if (btn) btn.classList.add('active');
+                if (txt) txt.innerText = 'وضع الجيمنج: مفعل';
+            }
+
+            const mainCartEl = document.getElementById('main-cart-section');
+            if (mainCartEl && 'IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries) => {
+                    isMainCartVisible = entries[0].isIntersecting;
+                    const totalPrice = cart.reduce((sum, item) => sum + (item.price || 0), 0);
+                    updateFloatingCartBar(totalPrice);
+                }, { threshold: 0.15 });
+                observer.observe(mainCartEl);
+            }
+
             const hash = window.location.hash;
             if (hash) {
-                if (hash.startsWith('#game=')) {
+                if (hash.startsWith('#cart=')) {
+                    const idsStr = hash.replace('#cart=', '');
+                    const ids = idsStr.split(',').map(id => parseInt(id)).filter(id => !isNaN(id));
+                    if (ids.length > 0) {
+                        const sharedCart = [];
+                        ids.forEach(id => {
+                            const foundGame = gamesList.find(g => g.id === id);
+                            const foundOffer = offersList.find(o => o.id === id);
+                            if (foundGame) sharedCart.push(foundGame);
+                            else if (foundOffer) sharedCart.push(foundOffer);
+                        });
+                        if (sharedCart.length > 0) {
+                            cart = sharedCart;
+                            saveCartToLocalStorage();
+                            showToast(`تم تحميل سلة مشتركة تحتوي على ${sharedCart.length} عناصر! 🛒✨`);
+                            history.pushState("", document.title, window.location.pathname + window.location.search);
+                        }
+                    }
+                } else if (hash.startsWith('#game=')) {
                     const gameId = parseInt(hash.replace('#game=', ''));
-                    setTimeout(() => {
-                        showDetailsModal(false, gameId);
-                    }, 400);
+                    setTimeout(() => showDetailsModal(false, gameId), 400);
                 } else if (hash.startsWith('#offer=')) {
                     const offerId = parseInt(hash.replace('#offer=', ''));
-                    setTimeout(() => {
-                        showDetailsModal(true, offerId);
-                    }, 400);
+                    setTimeout(() => showDetailsModal(true, offerId), 400);
                 }
             }
+
+            updateCartUI();
         });
 
         renderGames();
