@@ -7213,6 +7213,14 @@
                                 badge.dataset.cached = '1';
                                 updateNetworkStatusUI();
                             }
+                            if (navigator.serviceWorker.controller) {
+                                navigator.serviceWorker.controller.postMessage({ type: 'PRECACHE_ALL_IMAGES' });
+                            }
+                            navigator.serviceWorker.ready.then((reg) => {
+                                if (reg.active) {
+                                    reg.active.postMessage({ type: 'PRECACHE_ALL_IMAGES' });
+                                }
+                            });
                             registration.addEventListener('updatefound', () => {
                                 const newWorker = registration.installing;
                                 if (!newWorker) return;
