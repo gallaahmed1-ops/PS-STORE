@@ -5,6 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="theme-color" content="#07090e">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PS STORE">
     <title>PS STORE - مكتبة ألعاب بلايستيشن</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -562,10 +566,60 @@
             text-transform: uppercase;
         }
         
-        .gaming-mode-btn {
+        .header-left-controls {
             position: absolute;
-            top: 20px;
+            top: 16px;
             left: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+            z-index: 10;
+        }
+        
+        .header-contact-row {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        
+        .header-contact-btn {
+            background: rgba(15, 20, 32, 0.85);
+            color: var(--text-main);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            border-radius: 12px;
+            padding: 4px 10px;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        
+        .header-contact-btn:hover {
+            background: var(--accent-cyan);
+            color: #07090e;
+            border-color: #ffffff;
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.45);
+            transform: translateY(-1px);
+        }
+        
+        body.gaming-mode .header-contact-btn {
+            border-color: var(--gaming-neon);
+            box-shadow: 0 0 10px var(--gaming-neon-glow);
+        }
+        
+        body.gaming-mode .header-contact-btn:hover {
+            background: var(--gaming-neon);
+            color: #04060c;
+        }
+        
+        .gaming-mode-btn {
             background: rgba(15, 20, 32, 0.85);
             color: var(--text-main);
             border: 1px solid rgba(0, 240, 255, 0.3);
@@ -579,7 +633,6 @@
             align-items: center;
             gap: 6px;
             transition: var(--transition-fast);
-            z-index: 10;
         }
         
         .gaming-mode-btn:hover {
@@ -595,10 +648,14 @@
             box-shadow: 0 0 22px var(--gaming-neon-glow);
         }
         
-        @media (max-width: 600px) {
-            .gaming-mode-btn {
+        @media (max-width: 720px) {
+            .header-left-controls {
                 position: static;
+                align-items: center;
                 margin-top: 14px;
+            }
+            .header-contact-row {
+                justify-content: center;
             }
         }
         
@@ -2170,6 +2227,372 @@
                 border: 2px solid #000000 !important;
             }
         }
+        /* صفحة تفاصيل اللعبة المستقلة (نظام الموقع) */
+        
+        .game-detail-page {
+            flex: 2;
+            min-width: 320px;
+            display: none;
+            flex-direction: column;
+            gap: 24px;
+            animation: cardAppear 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        
+        .game-detail-page.active {
+            display: flex;
+        }
+        
+        .detail-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: var(--surface-card);
+            padding: 12px 18px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+        
+        .detail-back-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent-purple) 100%);
+            color: #ffffff;
+            border: none;
+            padding: 9px 18px;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-fast);
+            box-shadow: 0 4px 14px var(--primary-glow);
+        }
+        
+        .detail-back-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.12);
+        }
+        
+        .detail-breadcrumb {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+        
+        .detail-breadcrumb span {
+            color: var(--accent-cyan);
+        }
+        
+        .detail-hero-card {
+            background: var(--surface-card);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+            display: grid;
+            grid-template-columns: 240px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+        
+        body.gaming-mode .detail-hero-card,
+        body.gaming-mode .detail-trailer-card,
+        body.gaming-mode .detail-topbar {
+            border-color: var(--gaming-neon);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.72), 0 0 20px var(--gaming-neon-glow);
+        }
+        
+        @media (max-width: 720px) {
+            .detail-hero-card {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .detail-cover-box {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #0c0f17;
+            height: 310px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+        }
+        
+        .detail-cover-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .detail-info-col {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            text-align: right;
+        }
+        
+        .detail-title {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 900;
+            color: #ffffff;
+            line-height: 1.3;
+        }
+        
+        .detail-badges-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        
+        .detail-specs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            background: rgba(0, 0, 0, 0.28);
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        
+        .detail-spec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            font-size: 12px;
+        }
+        
+        .detail-spec-label {
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+        
+        .detail-spec-value {
+            color: var(--text-main);
+            font-weight: 900;
+            font-size: 14px;
+        }
+        
+        .detail-arabic-note {
+            display: none;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #6ee7b7;
+            font-size: 13px;
+            font-weight: 800;
+        }
+        
+        .detail-desc {
+            margin: 0;
+            color: var(--text-muted);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        
+        .detail-actions-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        
+        .detail-actions-row .add-btn {
+            padding: 13px 22px;
+            font-size: 14px;
+            flex: 2;
+            min-width: 170px;
+        }
+        
+        .detail-actions-row .details-btn {
+            padding: 13px 16px;
+            font-size: 13px;
+            flex: 1;
+            min-width: 110px;
+        }
+        /* شاشة عرض التريلر السينمائية */
+        
+        .detail-trailer-card {
+            background: var(--surface-card);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            border: 1px solid rgba(0, 240, 255, 0.22);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+        
+        .detail-trailer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        
+        .detail-trailer-header h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 900;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .trailer-screen-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #04060c;
+            border: 2px solid rgba(0, 240, 255, 0.35);
+            box-shadow: 0 0 28px rgba(0, 112, 209, 0.35), inset 0 0 40px rgba(0, 0, 0, 0.8);
+            cursor: pointer;
+        }
+        
+        body.gaming-mode .trailer-screen-frame {
+            border-color: var(--gaming-neon);
+            box-shadow: 0 0 32px var(--gaming-neon-glow);
+        }
+        
+        .trailer-screen-backdrop {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: blur(6px) brightness(0.38) saturate(1.2);
+            transform: scale(1.06);
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+        
+        .trailer-screen-frame:hover .trailer-screen-backdrop {
+            transform: scale(1.1);
+            filter: blur(4px) brightness(0.48) saturate(1.3);
+        }
+        
+        .trailer-screen-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(0, 112, 209, 0.18), rgba(4, 6, 12, 0.72));
+        }
+        
+        .trailer-play-circle {
+            width: 74px;
+            height: 74px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff0043 0%, #c80032 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 0 28px rgba(255, 0, 67, 0.65);
+            border: 2px solid rgba(255, 255, 255, 0.85);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        
+        .trailer-screen-frame:hover .trailer-play-circle {
+            transform: scale(1.1);
+            box-shadow: 0 0 38px rgba(255, 0, 67, 0.9);
+        }
+        
+        .trailer-screen-label {
+            font-size: 16px;
+            font-weight: 900;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+        
+        .trailer-screen-sub {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--accent-cyan);
+            background: rgba(7, 9, 14, 0.78);
+            padding: 4px 12px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 240, 255, 0.35);
+        }
+        
+        .trailer-screen-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+        /* قسم الألعاب المشابهة في نهاية صفحة اللعبة */
+        
+        .similar-games-section {
+            background: var(--surface-card);
+            border-radius: var(--radius-lg);
+            padding: 22px;
+            border: 1px solid rgba(0, 240, 255, 0.18);
+        }
+        
+        .similar-games-title {
+            margin: 0 0 18px 0;
+            font-size: 19px;
+            font-weight: 900;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .similar-games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+            gap: 18px;
+        }
+
+        /* شريط حالة الاتصال والأوفلاين */
+        .offline-status-banner {
+            display: none;
+            background: linear-gradient(90deg, #b91c1c, #ff3b5c, #b91c1c);
+            color: #ffffff;
+            text-align: center;
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 800;
+            position: relative;
+            z-index: 9995;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 16px rgba(255, 59, 92, 0.45);
+        }
+        body.is-offline .offline-status-banner {
+            display: block;
+            animation: hudSlideDown 0.3s ease;
+        }
+        .offline-cache-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+        }
+        body.is-offline .offline-cache-badge {
+            background: rgba(255, 200, 59, 0.16);
+            color: var(--accent-gold);
+            border-color: rgba(255, 200, 59, 0.45);
+        }
     </style>
 </head>
 
@@ -2209,19 +2632,32 @@
             <span>🏷️ تعديل جهاز ps4 حتى السوفت 14.02</span>
             <span>🎮 تعديل جهاز ps5 حتى سوفت 13.60</span>
             <span>💡 صيانة فورية لدراعات و اجهزة ps3 ps4 ps5</span>
-            <span>🎁 <button type="button" class="ticker-contact-btn" data-contact-key="pop">POP تواصل 📞</button> -------- <button type="button" class="ticker-contact-btn" data-contact-key="dok">DOK تواصل 📞</button></span>
+            <span>🎁 <button type="button" class="ticker-contact-btn" data-contact-key="pop">POP تواصل 📞</button> -------- <button type="button" class="ticker-contact-btn" data-contact-key="dok">DOC تواصل 📞</button></span>
             <span>💡 created and designed by ahmed ehab <button type="button" class="ticker-contact-btn" data-contact-key="admin">تواصل مع المصمم 💬</button></span>
         </div>
     </div>
 
     <header>
-        <button id="gaming-mode-toggle" class="gaming-mode-btn" type="button" title="تفعيل/إيقاف وضع الجيمنج الغامر">
-            <span>🌌</span> <span id="gaming-mode-text">وضع الجيمنج</span>
-        </button>
+        <div class="header-left-controls">
+            <button id="gaming-mode-toggle" class="gaming-mode-btn" type="button" title="تفعيل/إيقاف وضع الجيمنج الغامر">
+                <span>🌌</span> <span id="gaming-mode-text">وضع الجيمنج</span>
+            </button>
+            <div class="header-contact-row">
+                <button type="button" class="header-contact-btn" data-contact-key="pop">POP تواصل 📞</button>
+                <button type="button" class="header-contact-btn" data-contact-key="dok">DOC تواصل 📞</button>
+                <button type="button" class="header-contact-btn" data-contact-key="admin">تواصل مع المصمم 💬</button>
+            </div>
+        </div>
         <h1>🎮 PS STORE</h1>
         <p class="creator">(created by ahmed ehab)</p>
+        <div style="margin-top: 8px;">
+            <span class="offline-cache-badge" id="offline-cache-status">⚡ جاري تهيئة وضع الأوفلاين...</span>
+        </div>
     </header>
 
+    <div class="offline-status-banner" id="offline-status-banner" role="status">
+        📡 أنت الآن في وضع الأوفلاين (بدون إنترنت) — المتجر يعمل بالكامل من الكاش وتُحفظ سلتك تلقائياً
+    </div>
     <div id="toast-container"></div>
 
     <div class="container">
@@ -2286,6 +2722,73 @@
             <div id="pagination-wrapper" class="pagination-wrapper"></div>
         </div>
 
+        <div class="game-detail-page" id="game-detail-page" aria-live="polite">
+            <div class="detail-topbar">
+                <button type="button" class="detail-back-btn" id="detail-back-btn">→ العودة لقائمة الألعاب</button>
+                <div class="detail-breadcrumb" id="detail-breadcrumb">المتجر / <span>تفاصيل اللعبة</span></div>
+            </div>
+
+            <div class="detail-hero-card">
+                <div class="detail-cover-box">
+                    <img id="detail-cover-img" src="" alt="">
+                    <button type="button" class="wishlist-btn" id="detail-fav-btn" title="إضافة للمفضلة" style="top: 12px; left: 12px;">♥</button>
+                </div>
+                <div class="detail-info-col">
+                    <h2 class="detail-title" id="detail-title"></h2>
+                    <div class="detail-badges-row">
+                        <span id="detail-tag" class="tag"></span>
+                        <span id="detail-arabic-badge" class="tag arabic-badge" style="display: none;">عربي 🌐</span>
+                        <span id="detail-coop-badge" class="tag coop-badge" style="display: none;">لعب زوجي 👥</span>
+                        <span id="detail-genre-badge" class="tag ps4" style="background: rgba(255,255,255,0.08); color: var(--text-main); border-color: rgba(255,255,255,0.2);"></span>
+                    </div>
+
+                    <div class="detail-specs-grid">
+                        <div class="detail-spec-item">
+                            <span class="detail-spec-label">💵 السعر</span>
+                            <span class="detail-spec-value" id="detail-price-val" style="color: var(--accent-cyan);"></span>
+                        </div>
+                        <div class="detail-spec-item">
+                            <span class="detail-spec-label">💾 المساحة المطلوبة</span>
+                            <span class="detail-spec-value" id="detail-size-val" style="color: var(--accent-gold);"></span>
+                        </div>
+                        <div class="detail-spec-item">
+                            <span class="detail-spec-label">📀 حالة الهارد</span>
+                            <span class="detail-spec-value" id="detail-space-val"></span>
+                        </div>
+                    </div>
+
+                    <div class="detail-arabic-note" id="detail-arabic-price-note">🌐 تنويه: هذه اللعبة في الأصل 50 ج.م، وبسبب التعريب أصبحت 60 ج.م</div>
+
+                    <p class="detail-desc" id="detail-desc"></p>
+
+                    <div class="detail-actions-row">
+                        <button type="button" class="add-btn" id="detail-add-btn">أضف للسلة</button>
+                        <button type="button" class="details-btn" id="detail-share-btn" style="background: rgba(0, 240, 255, 0.1); border-color: var(--accent-cyan); color: var(--accent-cyan);">مشاركة 🔗</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-trailer-card">
+                <div class="detail-trailer-header">
+                    <h3>🎬 شاشة عرض التريلر الرسمي</h3>
+                    <button type="button" class="cart-mini-btn" id="detail-youtube-external-btn" style="color: var(--accent-cyan); border-color: rgba(0, 240, 255, 0.35);">فتح في يوتيوب ↗</button>
+                </div>
+                <div class="trailer-screen-frame" id="detail-trailer-screen" role="button" tabindex="0" aria-label="تشغيل تريلر اللعبة">
+                    <img id="detail-trailer-backdrop" class="trailer-screen-backdrop" src="" alt="">
+                    <div class="trailer-screen-overlay" id="detail-trailer-overlay">
+                        <div class="trailer-play-circle">▶</div>
+                        <div class="trailer-screen-label" id="detail-trailer-title">مشاهدة التريلر الرسمي للعبة</div>
+                        <div class="trailer-screen-sub">اضغط هنا لتشغيل التريلر على الشاشة</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="similar-games-section" id="similar-games-section">
+                <h3 class="similar-games-title">🎯 ألعاب أخرى قد تعجبك (ألعاب مشابهة)</h3>
+                <div class="similar-games-grid" id="similar-games-grid"></div>
+            </div>
+        </div>
+
         <div class="sidebar-column">
             <div class="cart-section" id="main-cart-section">
                 <h2 class="section-title" style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
@@ -2310,7 +2813,7 @@
                         <option value="custom">أدخل المساحة الفارغة المتبقية لديك يدوياً ✏️</option>
                     </select>
                     <div id="custom-hdd-row" class="custom-hdd-row">
-                        <input type="number" id="custom-free-gb-input" class="custom-hdd-input" min="1" max="8000" step="0.5" placeholder="مثال: 235 (GB المتاحة فعلياً)">
+                        <input type="number" id="custom-free-gb-input" class="custom-hdd-input" min="1" max="2000" step="0.5" placeholder="مثال: 235 (GB المتاحة فعلياً)">
                         <button type="button" id="apply-custom-hdd-btn" class="cart-mini-btn" style="padding: 6px 10px; color: var(--accent-cyan); border-color: rgba(0,240,255,0.4);">تطبيق</button>
                     </div>
                     <div style="margin-top: 10px;">
@@ -2409,6 +2912,7 @@
                 <span id="modal-size" style="background: rgba(255, 200, 59, 0.15); color: var(--accent-gold); border: 1px solid rgba(255, 200, 59, 0.3); padding: 3px 10px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 700;"></span>
                 <span id="modal-price" style="background: rgba(0, 240, 255, 0.15); color: var(--accent-cyan); border: 1px solid rgba(0, 240, 255, 0.3); padding: 3px 10px; border-radius: var(--radius-sm); font-size: 11px; font-weight: 700;"></span>
             </div>
+            <div id="modal-arabic-price-note" style="display: none; margin: 10px 0 4px 0; padding: 8px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.45); color: #6ee7b7; font-size: 13px; font-weight: 800;">🌐 هذه اللعبة في الأصل 50 ج.م، وبسبب التعريب أصبحت 60 ج.م</div>
             <p id="modal-desc"></p>
             <div class="modal-actions">
                 <button type="button" class="add-btn" id="modal-add-btn" style="flex: 2; padding: 12px;">أضف للسلة</button>
@@ -2432,10 +2936,20 @@
                     }
                 }
 
-                const ARABIC_GAME_IDS = new Set([7, 1, 9, 10, 12, 13, 18, 24, 25, 50, 52, 55, 67, 70, 75, 80, 82, 85, 101, 111, 114, 122, 123, 136, 137, 154]);
+                const ARABIC_GAME_IDS = new Set([7, 1, 9, 10, 12, 13, 18, 24, 25, 50, 52, 55, 67, 70, 75, 80, 82, 85, 101, 111, 114, 122, 123, 136, 137, 154, 161]);
 
                 function isArabicGame(id) {
                     return ARABIC_GAME_IDS.has(Number(id));
+                }
+
+                // الألعاب المعربة التي يظهر لها تنبيه: في الأصل 50 ج.م وبسبب التعريب أصبحت 60 ج.م
+                // يمكنك إضافة أو إزالة أي رقم (ID) لعبة هنا بسهولة لتظهر لها الرسالة أو لا
+                const ARABIC_SURCHARGE_GAME_IDS = new Set([
+                    // resident evil 7
+                ]);
+
+                function hasArabicSurcharge(id) {
+                    return ARABIC_GAME_IDS.has(Number(id)) && ARABIC_SURCHARGE_GAME_IDS.has(Number(id));
                 }
 
                 const STORE_CONFIG = Object.freeze({
@@ -2467,7 +2981,7 @@
                 });
                 const ALLOWED_PLATFORMS = Object.freeze(["All", "PS4", "PS3", "Favorites", "Offers"]);
                 const ALLOWED_GENRES = Object.freeze(["الكل", "معربة", "زوجي", "أكشن", "رياضة", "سباقات", "رعب", "مغامرات", "قتال"]);
-                const TWO_PLAYER_GAME_IDS = new Set([5, 14, 15, 16, 17, 18, 19, 21, 26, 28, 31, 33, 40, 41, 49, 50, 53, 54, 56, 65, 67, 78, 85, 86, 95, 96, 108, 111, 113, 115, 116, 128, 129, 136, 141, 143, 155, 992, 975, 964, 962, 960, 956, 936, 935, 923, 918, 908]);
+                const TWO_PLAYER_GAME_IDS = new Set([5, 14, 15, 16, 17, 18, 19, 21, 26, 28, 31, 33, 40, 41, 49, 50, 53, 54, 56, 65, 67, 78, 85, 86, 95, 96, 108, 111, 113, 115, 116, 128, 129, 136, 141, 143, 155, 160, 992, 975, 964, 962, 960, 956, 936, 935, 923, 918, 908]);
 
                 function isTwoPlayerGame(game) {
                     if (TWO_PLAYER_GAME_IDS.has(Number(game.id))) return true;
@@ -2493,6 +3007,9 @@
                 let cart = [];
                 let previousHddValue = '1000';
                 let currentModalGameName = "";
+                let currentDetailItem = null;
+                // خريطة اختيارية لروابط/معرفات تريلر يوتيوب المباشرة (YouTube Video ID) لعرضها مباشرة داخل الشاشة
+                const GAME_TRAILER_IDS = Object.freeze({});
                 let isMainCartVisible = false;
                 let sessionSeconds = 0;
                 let hudTimerInterval = null;
@@ -2508,6 +3025,11 @@
                 }
 
                 function safeOpenExternalUrl(url) {
+                    if (!navigator.onLine) {
+                        playSound('error');
+                        showToast("📴 أنت غير متصل بالإنترنت حالياً! تم حفظ اختياراتك في السلة وستتمكن من فتح الرابط فور عودة الإنترنت.", true, 4500);
+                        return;
+                    }
                     try {
                         const parsed = new URL(url);
                         if (parsed.protocol !== 'https:') return;
@@ -2546,17 +3068,6 @@
                     return num;
                 }
 
-                function calculateGamePrice(platform, sizeStr) {
-                    if (platform === "PS3") return 20;
-                    if (platform === "PS4") {
-                        let sizeVal = parseFloat(sizeStr);
-                        if (sizeStr && sizeStr.toUpperCase().includes("MB")) sizeVal = sizeVal / 1024;
-                        if (isNaN(sizeVal)) sizeVal = 0;
-                        return sizeVal > 10 ? 50 : 30;
-                    }
-                    return 30;
-                }
-
                 function getGameGenre(game) {
                     const name = game.name.toLowerCase();
                     if (name.includes('pes') || name.includes('fc') || name.includes('fifa') || name.includes('2k') || name.includes('tennis') || name.includes('ufc') || name.includes('basketball')) return 'رياضة';
@@ -2592,1613 +3103,1942 @@
                     name: "The Last of Us Part II",
                     platform: "PS4",
                     size: "94 GB",
+                    price: 50,
                     description: "لعبة بقاء وأكشن درامية تتبع قصة إيلي في عالم ما بعد الوباء."
                 }, {
                     id: 2,
                     name: "God of War ragnarok",
                     platform: "PS4",
                     size: "90 GB",
+                    price: 50,
                     description: "ملحمة نوردية أسطورية تتبع رحلة كريتوس وابنه أترعيوس في مواجهة نهاية العالم."
                 }, {
                     id: 3,
                     name: "Spider Man miles",
                     platform: "PS4",
                     size: "41 GB",
+                    price: 50,
                     description: "مغامرة حماسية تتبع البطل الشاب مايلز موراليس."
                 }, {
                     id: 4,
                     name: "Red Dead Redemption 2",
                     platform: "PS4",
                     size: "90.8 GB",
+                    price: 50,
                     description: "واحدة من أضخم ألعاب العالم المفتوح في عصر الغرب الأمريكي."
                 }, {
                     id: 5,
                     name: "brawlhalla",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 30,
                     description: "لعبة قتال منصات جماعية ممتعة وسريعة الإيقاع."
                 }, {
                     id: 6,
                     name: "crash bandicoot 4",
                     platform: "PS4",
                     size: "47 GB",
+                    price: 50,
                     description: "يعود كراش بنديكوت في مغامرة شيقة لإنقاذ الكون عبر الأبعاد الزمنية."
                 }, {
                     id: 7,
                     name: "days gone arabic",
                     platform: "PS4",
                     size: "62 GB",
+                    price: 50,
                     description: "لعبة بقاء وأكشن ممتازة وعالم مفتوح مدبلجة بالكامل للعربية."
                 }, {
                     id: 8,
                     name: "dirt 5",
                     platform: "PS4",
                     size: "49 GB",
+                    price: 50,
                     description: "لعبة سباقات سيارات وعرة وجبلية حماسية جداً."
                 }, {
                     id: 9,
                     name: "pes 2026",
                     platform: "PS4",
                     size: "112 GB",
+                    price: 50,
                     description: "أحدث إصدارات لعبة كرة القدم المجانية الشهيرة من كونامي."
                 }, {
                     id: 10,
                     name: "pes 2027",
                     platform: "PS4",
                     size: "91 GB",
+                    price: 50,
                     description: "أحدث إصدارات لعبة كرة القدم المجانية الشهيرة من كونامي."
                 }, {
                     id: 11,
                     name: "elden ring",
                     platform: "PS4",
                     size: "33 GB",
+                    price: 50,
                     description: "احد افضل العاب السولس و الحرب على الاطلاق."
                 }, {
                     id: 12,
                     name: "fc 26",
                     platform: "PS4",
                     size: "82 GB",
+                    price: 50,
                     description: "النسخة الأحدث والأكثر تطوراً من سلسلة محاكاة كرة القدم العالمية."
                 }, {
                     id: 13,
                     name: "fc 27",
                     platform: "PS4",
                     size: "66 GB",
+                    price: 50,
                     description: "النسخة الأحدث والأكثر تطوراً من سلسلة محاكاة كرة القدم العالمية."
                 }, {
                     id: 14,
                     name: "gang beasts",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "لعبة قتال جماعية مضحكة للغاية لشخصيات مرنة."
                 }, {
                     id: 15,
                     name: "guns gore and cannoli 1",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "لعبة أكشن وإطلاق نار ثنائية الأبعاد في أجواء عصابات المافيا."
                 }, {
                     id: 16,
                     name: "guns gore and cannoli 2",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "تابع مغامرة فيني الكانولي في الجزء الثاني المليء بالأكشن."
                 }, {
                     id: 17,
                     name: "horizon chase 1",
                     platform: "PS4",
                     size: ".5 GB",
+                    price: 30,
                     description: "لعبة سباقات سيارات كلاسيكية مستوحاة من التسعينيات."
                 }, {
                     id: 18,
                     name: "horizon chase 2",
                     platform: "PS4",
                     size: "9 GB",
+                    price: 30,
                     description: "الجزء الثاني المتطور من لعبة السباقات الأركيدية."
                 }, {
                     id: 19,
                     name: "human fall flat",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "لعبة ألغاز وفيزياء مضحكة ومبتكرة."
                 }, {
                     id: 20,
                     name: "infamous second son",
                     platform: "PS4",
                     size: "28 GB",
+                    price: 50,
                     description: "لعبة أكشن حماسية في مدينة سياتل المفتوحة."
                 }, {
                     id: 21,
                     name: "injustice 2",
                     platform: "PS4",
                     size: "34 GB",
+                    price: 50,
                     description: "لعبة قتال خارقة تجمع أشهر أبطال وأشرار عالم DC."
                 }, {
                     id: 22,
                     name: "little big planet 3",
                     platform: "PS4",
                     size: "15 GB",
+                    price: 50,
                     description: "لعبة منصات وإبداع عائلية شهيرة."
                 }, {
                     id: 23,
                     name: "mafia 3",
                     platform: "PS4",
                     size: "49 GB",
+                    price: 50,
                     description: "قصة درامية سوداوية عن الانتقام والجريمة في عالم مفتوح."
                 }, {
                     id: 24,
                     name: "marvel spider man",
                     platform: "PS4",
                     size: "67 GB",
+                    price: 50,
                     description: "عش التجربة الكاملة لكونك الرجل العنكبوت في نيويورك."
                 }, {
                     id: 25,
                     name: "assassins creed mirage",
                     platform: "PS4",
                     size: "30 GB",
+                    price: 50,
                     description: "العودة لجذور سلسلة الاغتيالات في مدينة بغداد."
                 }, {
                     id: 26,
                     name: "mortal kombat XL",
                     platform: "PS4",
                     size: "41 GB",
+                    price: 50,
                     description: "النسخة الموسعة والشاملة من لعبة القتال الأسطورية."
                 }, {
                     id: 27,
                     name: "dragon ball Z: kakarot",
                     platform: "PS4",
                     size: "33 GB",
+                    price: 50,
                     description: "لعبة مليئة بالحركة بأسلوب تقمص الأدوار."
                 }, {
                     id: 28,
                     name: "tekken 7",
                     platform: "PS4",
                     size: "41 GB",
+                    price: 50,
                     description: "الفصل الختامي لصراع عائلة ميشيما التاريخي."
                 }, {
                     id: 29,
                     name: "watch dogs 2",
                     platform: "PS4",
                     size: "21 GB",
+                    price: 50,
                     description: "لعبة اختراق ومغامرات ممتعة في سان فرانسيسكو."
                 }, {
                     id: 30,
                     name: "adventure time",
                     platform: "PS4",
                     size: "3 GB",
+                    price: 30,
                     description: "لعبة مغامرات وتقمص أدوار مستوحاة من وقت المغامرة."
                 }, {
                     id: 31,
                     name: "beach buggy racing",
                     platform: "PS4",
                     size: "0.2 GB",
+                    price: 30,
                     description: "لعبة سباق سيارات كارت جنونية على الشواطئ."
                 }, {
                     id: 32,
                     name: "counter spy",
                     platform: "PS4",
                     size: "0.7 GB",
+                    price: 30,
                     description: "لعبة تجسس وتسلل بطابع الحرب الباردة."
                 }, {
                     id: 33,
                     name: "monopoly",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "النسخة الرقمية التفاعلية من بنك الحظ."
                 }, {
                     id: 34,
                     name: "slime rancher",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "مغامرة لطيفة لجمع وتربية الكائنات الهلامية."
                 }, {
                     id: 35,
                     name: "angry birds star wars",
                     platform: "PS4",
                     size: "1.7 GB",
+                    price: 30,
                     description: "الدمج بين الطيور الغاضبة وعالم حرب النجوم."
                 }, {
                     id: 36,
                     name: "battlefield 1",
                     platform: "PS4",
                     size: "42 GB",
+                    price: 50,
                     description: "تجربة ملحمية في الحرب العالمية الأولى."
                 }, {
                     id: 37,
                     name: "battlefield V",
                     platform: "PS4",
                     size: "34 GB",
+                    price: 50,
                     description: "معارك الحرب العالمية الثانية الشرسة."
                 }, {
                     id: 38,
                     name: "ben 10",
                     platform: "PS4",
                     size: "1.3 GB",
+                    price: 30,
                     description: "تحول إلى الكائنات الفضائية مع بن تنيسون."
                 }, {
                     id: 39,
                     name: "car 3",
                     platform: "PS4",
                     size: "7 GB",
+                    price: 30,
                     description: "لعبة سباقات مبنية على فيلم سيارات 3."
                 }, {
                     id: 40,
                     name: "crash team racing",
                     platform: "PS4",
                     size: "22 GB",
+                    price: 50,
                     description: "إعادة بناء لعبة سباقات الكارت لكراش."
                 }, {
                     id: 41,
                     name: "dead or alive 5",
                     platform: "PS4",
                     size: "9.5 GB",
+                    price: 30,
                     description: "لعبة قتال ثلاثية الأبعاد سريعة للغاية."
                 }, {
                     id: 42,
                     name: "dead island riptide",
                     platform: "PS4",
                     size: "5 GB",
+                    price: 30,
                     description: "لعبة رعب وبقاء من منظور الشخص الأول."
                 }, {
                     id: 43,
                     name: "devil may cry 5",
                     platform: "PS4",
                     size: "35 GB",
+                    price: 50,
                     description: "أقوى ألعاب الأكشن والتقطيع السريع."
                 }, {
                     id: 44,
                     name: "gta V",
                     platform: "PS4",
                     size: "54 GB",
+                    price: 50,
                     description: "المغامرة الأسطورية في عالم لوس سانتوس."
                 }, {
                     id: 45,
                     name: "minecraft",
                     platform: "PS4",
                     size: ".2 GB",
+                    price: 30,
                     description: "لعبة الإبداع والبقاء الأشهر في العالم."
                 }, {
                     id: 46,
                     name: "mortal kombat 11",
                     platform: "PS4",
                     size: "41.1 GB",
+                    price: 50,
                     description: "القتال العنيف يلتقي بالتحكم بالزمن."
                 }, {
                     id: 47,
                     name: "need for speed heat",
                     platform: "PS4",
                     size: "27 GB",
+                    price: 50,
                     description: "سباقات شوارع ليلية ومطاردات شرطة."
                 }, {
                     id: 48,
                     name: "planet vs zombie",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "المعركة الاستراتيجية ضد جحافل الزومبي."
                 }, {
                     id: 49,
                     name: "pes 18",
                     platform: "PS4",
                     size: "31 GB",
+                    price: 50,
                     description: "محاكاة تكتيكية ممتازة لكرة القدم."
                 }, {
                     id: 50,
                     name: "pes 19",
                     platform: "PS4",
                     size: "26.5 GB",
+                    price: 50,
                     description: "تجربة كرة قدم واقعية مع رسوميات مذهلة."
                 }, {
                     id: 51,
                     name: "rayman legends",
                     platform: "PS4",
                     size: "7.5 GB",
+                    price: 30,
                     description: "واحدة من أروع ألعاب المنصات ثنائية الأبعاد."
                 }, {
                     id: 52,
                     name: "redident evil village",
                     platform: "PS4",
                     size: "31 GB",
+                    price: 50,
                     description: "رعب بقاء من منظور الشخص الأول في قرية غامضة."
                 }, {
                     id: 53,
                     name: "rocket league",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "كرة القدم بالسيارات النفاثة السريعة."
                 }, {
                     id: 54,
                     name: "stick fight",
                     platform: "PS4",
                     size: "0.3 GB",
+                    price: 30,
                     description: "لعبة قتال فيزيائية بسيطة ومضحكة."
                 }, {
                     id: 55,
                     name: "uncharted 4, نهاية لص",
                     platform: "PS4",
                     size: "50 GB",
+                    price: 50,
                     description: "الرحلة الختامية لنيثان دريك بحثاً عن الكنز."
                 }, {
                     id: 56,
                     name: "unravel 2",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "مغامرة تعاونية بدميتين مصنوعتين من الخيوط."
                 }, {
                     id: 57,
                     name: "2k 22",
                     platform: "PS4",
                     size: "41 GB",
+                    price: 50,
                     description: "محاكاة دوري كرة السلة الأمريكي."
                 }, {
                     id: 58,
                     name: "call of duty ops 4",
                     platform: "PS4",
                     size: "91 GB",
+                    price: 50,
                     description: "إصدار يركز على اللعب الجماعي والبلاك آوت."
                 }, {
                     id: 59,
                     name: "bloodborne",
                     platform: "PS4",
                     size: "26 GB",
+                    price: 50,
                     description: "لعبة تقمص أدوار وحركة مظلمة في يارنام."
                 }, {
                     id: 60,
                     name: "far cry 5",
                     platform: "PS4",
                     size: "40 GB",
+                    price: 50,
                     description: "حرب عصابات لإطاحة بنظام ديكتاتوري."
                 }, {
                     id: 61,
                     name: "ghost of tsushima",
                     platform: "PS4",
                     size: "35 GB",
+                    price: 50,
                     description: "ساموراي ياباني يدافع عن جزيرته."
                 }, {
                     id: 62,
                     name: "inside",
                     platform: "PS4",
                     size: "1.5 GB",
+                    price: 30,
                     description: "تحفة فنية غامضة ومظلمة من ألغاز المنصات."
                 }, {
                     id: 63,
                     name: "naruto X baruto ultimate ninja",
                     platform: "PS4",
                     size: "24.5 GB",
+                    price: 50,
                     description: "لعبة قتال نينجا تجمع جيل ناروتو وبوروتو."
                 }, {
                     id: 64,
                     name: "ratchet clank",
                     platform: "PS4",
                     size: "29 GB",
+                    price: 50,
                     description: "مغامرة خيال علمي كوميدية وممتعة."
                 }, {
                     id: 65,
                     name: "ninja turtles shredders revenge",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 30,
                     description: "العودة لألعاب قتال الشوارع الكلاسيكية."
                 }, {
                     id: 66,
                     name: "2k 25",
                     platform: "PS4",
                     size: "88 GB",
+                    price: 50,
                     description: "أحدث إصدارات محاكاة كرة السلة الأمريكية."
                 }, {
                     id: 67,
                     name: "a way out",
                     platform: "PS4",
                     size: "18 GB",
+                    price: 50,
                     description: "تجربة سينمائية تعاونية للهروب من السجن."
                 }, {
                     id: 68,
                     name: "assassins creed odyssey",
                     platform: "PS4",
                     size: "44 GB",
+                    price: 50,
                     description: "رحلة ملحمية في اليونان القديمة."
                 }, {
                     id: 69,
                     name: "assassins creed origins",
                     platform: "PS4",
                     size: "42.5 GB",
+                    price: 50,
                     description: "استكشف مصر القديمة ونشأة الأساسنز."
                 }, {
                     id: 70,
                     name: "assassins creed valhalla",
                     platform: "PS4",
                     size: "42 GB",
+                    price: 50,
                     description: "مغامرة محاربي الفايكنج في إنجلترا."
                 }, {
                     id: 71,
                     name: "assassins creed syndicate",
                     platform: "PS4",
                     size: "41 GB",
+                    price: 50,
                     description: "قصة الثورة الصناعية في لندن."
                 }, {
                     id: 72,
                     name: "batman arkham knight",
                     platform: "PS4",
                     size: "46 GB",
+                    price: 50,
                     description: "الخاتمة الأسطورية لسلسلة باتمان."
                 }, {
                     id: 73,
                     name: "brothers a tale of two sons",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "قصة عاطفية مؤثرة لرحلة أخوين."
                 }, {
                     id: 74,
                     name: "call of duty WWII",
                     platform: "PS4",
                     size: "62 GB",
+                    price: 50,
                     description: "العودة لجذور الحرب العالمية الثانية."
                 }, {
                     id: 75,
                     name: "call of duty ops 3",
                     platform: "PS4",
                     size: "43 GB",
+                    price: 50,
                     description: "معارك تصويب مستقبلية متطورة."
                 }, {
                     id: 76,
                     name: "call of duty ops 6",
                     platform: "PS4",
                     size: "94 GB",
+                    price: 50,
                     description: "أحدث إصدارات العمليات السوداء."
                 }, {
                     id: 77,
                     name: "cities skylines",
                     platform: "PS4",
                     size: "3 GB",
+                    price: 30,
                     description: "لعبة بناء وإدارة المدن الأكثر عمقاً."
                 }, {
                     id: 78,
                     name: "contra ",
                     platform: "PS4",
                     size: "8 GB",
+                    price: 30,
                     description: "إعادة إحياء حديثة للعبة إطلاق النار الكلاسيكية."
                 }, {
                     id: 79,
                     name: "control",
                     platform: "PS4",
                     size: "29 GB",
+                    price: 50,
                     description: "مغامرة خيال علمي بمديرة وكالة سرية."
                 }, {
                     id: 80,
                     name: "detroit become human",
                     platform: "PS4",
                     size: "43.5 GB",
+                    price: 50,
                     description: "قصة تفاعلية عميقة عن آليين يطورون مشاعر."
                 }, {
                     id: 81,
                     name: "dying light",
                     platform: "PS4",
                     size: "14 GB",
+                    price: 50,
                     description: "بقاء ورعب مع حركات باركور سريعة."
                 }, {
                     id: 82,
                     name: "far cry 6",
                     platform: "PS4",
                     size: "35 GB",
+                    price: 50,
                     description: "الثورة المسلحة في جزيرة يارا الاستوائية."
                 }, {
                     id: 83,
                     name: "grip",
                     platform: "PS4",
                     size: "3 GB",
+                    price: 30,
                     description: "سباقات سيارات مستقبلية تسير على الجدران."
                 }, {
                     id: 84,
                     name: "horizon zero dawn",
                     platform: "PS4",
                     size: "46 GB",
+                    price: 50,
                     description: "عالم مستقبلي تحكمه آلات ديناصورية."
                 }, {
                     id: 85,
                     name: "it take two",
                     platform: "PS4",
                     size: "37 GB",
+                    price: 50,
                     description: "مغامرة تعاونية ساحرة لشخصين."
                 }, {
                     id: 86,
                     name: "j starts victory",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "لعبة قتال أنمي تجمع أبطال شونين جامب."
                 }, {
                     id: 87,
                     name: "kena bridge of spirits",
                     platform: "PS4",
                     size: "9 GB",
+                    price: 30,
                     description: "رحلة استكشافية ساحرة الرسوم."
                 }, {
                     id: 88,
                     name: "little nightmares lll",
                     platform: "PS4",
                     size: "23 GB",
+                    price: 50,
                     description: "لعبة رعب ومنصات غامضة وذكية."
                 }, {
                     id: 89,
                     name: "little nightmares ll",
                     platform: "PS4",
                     size: "9 GB",
+                    price: 30,
                     description: "الجزء الثاني من لعبة الرعب والمنصات."
                 }, {
                     id: 90,
                     name: "little nightmares l",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "الجزء الأول من مغامرة الطفلة بالمعطف الأصفر."
                 }, {
                     id: 91,
                     name: "mario mania",
                     platform: "PS4",
                     size: "0.2 GB",
+                    price: 30,
                     description: "تحديات قفز وجمع عملات بأسلوب كرتوني."
                 }, {
                     id: 92,
                     name: "metal gear solid V",
                     platform: "PS4",
                     size: "28 GB",
+                    price: 50,
                     description: "تحفة هيدو كوجيما في التسلل والاختراق."
                 }, {
                     id: 93,
                     name: "metro exodus",
                     platform: "PS4",
                     size: "48 GB",
+                    price: 50,
                     description: "رحلة بقاء عبر قطار في روسيا المدمرة."
                 }, {
                     id: 94,
                     name: "moto racer 4",
                     platform: "PS4",
                     size: "6 GB",
+                    price: 30,
                     description: "سباقات دراجات نارية سريعة ومثيرة."
                 }, {
                     id: 95,
                     name: "over cooked",
                     platform: "PS4",
                     size: "0.4 GB",
+                    price: 30,
                     description: "لعبة طبخ جماعية مجنونة وفوضوية."
                 }, {
                     id: 96,
                     name: "overcooked 2",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "الجزء الثاني من مطابخ التحدي والتعاون."
                 }, {
                     id: 97,
                     name: "shadow of the tomb raider",
                     platform: "PS4",
                     size: "29 GB",
+                    price: 50,
                     description: "المغامرة الأخيرة لـ لارا كروفت."
                 }, {
                     id: 98,
                     name: "sonic mania",
                     platform: "PS4",
                     size: "0.2 GB",
+                    price: 30,
                     description: "احتفالية بألعاب سونيك الكلاسيكية."
                 }, {
                     id: 99,
                     name: "tennis world tour",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "محاكاة رياضية واقعية للتنس الأرضي."
                 }, {
                     id: 100,
                     name: "the evil within 1",
                     platform: "PS4",
                     size: "50 GB",
+                    price: 50,
                     description: "رعب بقاء نفسي مرعبة داخل عقل مجنون."
                 }, {
                     id: 101,
                     name: "the last of us 1 remastered",
                     platform: "PS4",
                     size: "46 GB",
+                    price: 50,
                     description: "النسخة المحسنة لرحلة جويل وإيلي."
                 }, {
                     id: 102,
                     name: "2k 23",
                     platform: "PS4",
                     size: "64 GB",
+                    price: 50,
                     description: "تجربة كرة سلة تحتفي بمايكل جوردان."
                 }, {
                     id: 103,
                     name: "xenon race",
                     platform: "PS4",
                     size: "6 GB",
+                    price: 30,
                     description: "سباقات سيارات مستقبلية بسرعات خارقة."
                 }, {
                     id: 104,
                     name: "grendizer",
                     platform: "PS4",
                     size: "10 GB",
+                    price: 30,
                     description: "تحكم بالدوق فليد وروبوت جريندايزر."
                 }, {
                     id: 105,
                     name: "rise of the tomb raider",
                     platform: "PS4",
                     size: "15 GB",
+                    price: 50,
                     description: "نسخة محسنة لمغامرة لارا كروفت."
                 }, {
                     id: 106,
                     name: "call of duty cold war",
                     platform: "PS4",
                     size: "170 GB",
+                    price: 100,
                     description: "مغامرة جاسوسية في الثمانينات."
                 }, {
                     id: 107,
                     name: "sniper ghost warrior 3",
                     platform: "PS4",
                     size: "40 GB",
+                    price: 50,
                     description: "تصويب وخيال علمي برسوميات خارقة."
                 }, {
                     id: 108,
                     name: "boomerang fu",
                     platform: "PS4",
                     size: "0.4 GB",
+                    price: 30,
                     description: "لعبة حفلات بقطع طعام ظريفة."
                 }, {
                     id: 109,
                     name: "dark light",
                     platform: "PS4",
                     size: "5 GB",
+                    price: 30,
                     description: "أكشن ومنصات بطابع سايبربانك."
                 }, {
                     id: 110,
                     name: "fuzz ball",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 30,
                     description: "لعبة حركية بكائنات قطيفة دائرية."
                 }, {
                     id: 111,
                     name: "rubber bandits",
                     platform: "PS4",
                     size: "1.5 GB",
+                    price: 30,
                     description: "لعبة سرقة وقتال جماعية مضحكة."
                 }, {
                     id: 112,
                     name: "scars above",
                     platform: "PS4",
                     size: "11 GB",
+                    price: 50,
                     description: "تصويب وخيال علمي على كوكب غامض."
                 }, {
                     id: 113,
                     name: "stikbold a dodgeball",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "رياضة كرة الهدف بطابع سبعيني."
                 }, {
                     id: 114,
                     name: "the forest",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "بناء ملجأ والدفاع ضد آكلي لحوم البشر."
                 }, {
                     id: 115,
                     name: "tools up",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "إعادة تجديد وطلاء جدران الشقق."
                 }, {
                     id: 116,
                     name: "oddballers",
                     platform: "PS4",
                     size: "3 GB",
+                    price: 30,
                     description: "لعبة حفلات جماعية بترمى الكرات."
                 }, {
                     id: 117,
                     name: "the smurfs village party",
                     platform: "PS4",
                     size: "3 GB",
+                    price: 30,
                     description: "ألعاب مصغرة مع السنافر الزرقاء."
                 }, {
                     id: 118,
                     name: "god of war 2018",
                     platform: "PS4",
                     size: "40 GB",
+                    price: 50,
                     description: "انطلاقة كريتوس في الميثولوجيا النوردية."
                 }, {
                     id: 119,
                     name: "sekiro",
                     platform: "PS4",
                     size: "14 GB",
+                    price: 50,
                     description: "أكشن وساموراي بالغة الصعوبة."
                 }, {
                     id: 120,
                     name: "paradise remastered",
                     platform: "PS4",
                     size: "8 GB",
+                    price: 30,
                     description: "سباقات سيارات عنيفة في عالم مفتوح."
                 }, {
                     id: 121,
                     name: "pepsi man",
                     platform: "PS4",
                     size: "0.3 GB",
+                    price: 30,
                     description: "النسخة الكلاسيكية لبطل البيبسي."
                 }, {
                     id: 122,
                     name: "the witcher 3 wild hunt",
                     platform: "PS4",
                     size: "40 GB",
+                    price: 50,
                     description: "واحدة من أعظم ألعاب العالم المفتوح."
                 }, {
                     id: 123,
                     name: "hogwarts legacy",
                     platform: "PS4",
                     size: "68 GB",
+                    price: 50,
                     description: "تجربة سحرية في عالم هاري بوتر."
                 }, {
                     id: 124,
                     name: "child of light",
                     platform: "PS4",
                     size: "2.3 GB",
+                    price: 30,
                     description: "مغامرة ساحرة في عالم مرسوم باليد."
                 }, {
                     id: 125,
                     name: "ufc 2",
                     platform: "PS4",
                     size: "19 GB",
+                    price: 50,
                     description: "محاكاة فنون القتال المختلطة MMA."
                 }, {
                     id: 126,
                     name: "abzu",
                     platform: "PS4",
                     size: "3 GB",
+                    price: 30,
                     description: "رحلة غوص هادئة في أعماق المحيطات."
                 }, {
                     id: 127,
                     name: "need for speed pay back",
                     platform: "PS4",
                     size: "18 GB",
+                    price: 50,
                     description: "سباقات ومطاردات في عالم مفتوح."
                 }, {
                     id: 128,
                     name: "يابانية",
                     platform: "PS4",
                     size: "0.2 GB",
+                    price: 30,
                     description: "لعبة كرة قدم ممتعة لتسجيل الأهداف."
                 }, {
                     id: 129,
                     name: "jump force",
                     platform: "PS4",
                     size: "15 GB",
+                    price: 50,
                     description: "لعبة قتال أنمي تجمع أبطال شونين جامب."
                 }, {
                     id: 130,
                     name: "megaton rainfall",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "حماية الأرض من غزو كائنات فضائية."
                 }, {
                     id: 131,
                     name: "road redempion",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "سباقات دراجات نارية مليئة بالعنف."
                 }, {
                     id: 132,
                     name: "heavy fire",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "تصويب من منظور الشخص الأول."
                 }, {
                     id: 133,
                     name: "max the curse of brotherhood",
                     platform: "PS4",
                     size: "3 GB",
+                    price: 30,
                     description: "منصات وألغاز بقلم سحري."
                 }, {
                     id: 134,
                     name: "resident evil 2 remake",
                     platform: "PS4",
                     size: "24 GB",
+                    price: 50,
                     description: "إعادة صنع رائعة لرعب الكلاسيكية."
                 }, {
                     id: 135,
                     name: "resident evil 4 remake",
                     platform: "PS4",
                     size: "27 GB",
+                    price: 50,
                     description: "إعادة صنع للعبة الرعب الشهيرة."
                 }, {
                     id: 136,
                     name: "resident evil 5 ",
                     platform: "PS4",
                     size: "18 GB",
+                    price: 50,
                     description: "الرعب والبقاء في قرية غامضة."
                 }, {
                     id: 137,
                     name: "resident evil 7",
                     platform: "PS4",
                     size: "34 GB",
+                    price: 50,
                     description: "منزل مرعب مليء بالأسرار والمخلوقات."
                 }, {
                     id: 138,
                     name: "minecraft dungeons",
                     platform: "PS4",
                     size: "2 GB",
+                    price: 30,
                     description: "أكشن ومغامرات في عالم ماينكرافت."
                 }, {
                     id: 139,
                     name: "hollow knight silksong",
                     platform: "PS4",
                     size: "0.2 GB",
+                    price: 30,
                     description: "منصات ومغامرات بحشرة صغيرة."
                 }, {
                     id: 140,
                     name: "sonic x shadow",
                     platform: "PS4",
                     size: "25 GB",
+                    price: 50,
                     description: "سباقات ومغامرات سريعة لسونيك وشادو."
                 }, {
                     id: 141,
                     name: "lego brawls",
                     platform: "PS4",
                     size: "4 GB",
+                    price: 30,
                     description: "قتال جماعي بشخصيات LEGO."
                 }, {
                     id: 142,
                     name: "ninja mutants in manhattan",
                     platform: "PS4",
                     size: "10 GB",
+                    price: 30,
                     description: "أكشن ومغامرات نينجا في مانهاتن."
                 }, {
                     id: 143,
                     name: "power rangers",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 30,
                     description: "قتال ومغامرات باور رينجرز."
                 }, {
                     id: 144,
                     name: "assassin's creed black flag",
                     platform: "PS4",
                     size: "22 GB",
+                    price: 50,
                     description: "مغامرة بحرية ملحمية للقرصان إدوارد."
                 }, {
                     id: 145,
                     name: "bastion",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 30,
                     description: "أكشن ومغامرات برسوميات فنية رائعة."
                 }, {
                     id: 146,
                     name: "trazan",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 30,
                     description: "مغامرات طرزان في الغابة."
                 }, {
                     id: 147,
                     name: "hitman 2",
                     platform: "PS4",
                     size: "32 GB",
+                    price: 50,
                     description: "مهمات اغتيال معقدة للعميل 47."
                 }, {
                     id: 148,
                     name: "red dead redemption",
                     platform: "PS4",
                     size: "11 GB",
+                    price: 50,
                     description: "الجزء الأول من ملحمة الغرب الأمريكي."
                 }, {
                     id: 149,
                     name: "crazy taxi 2",
                     platform: "PS4",
                     size: "0.3 GB",
+                    price: 30,
                     description: "سباقات تاكسي مجنونة وممتعة."
                 }, {
                     id: 150,
                     name: "ghost runner",
                     platform: "PS4",
                     size: "10 GB",
+                    price: 30,
                     description: "أكشن وسرعة بسايبربانك خارق."
                 }, {
                     id: 151,
                     name: "journey to the savage planet",
                     platform: "PS4",
                     size: "5 GB",
+                    price: 30,
                     description: "مغامرة استكشافية كوميدية بكوكب غريب."
                 }, {
                     id: 152,
                     name: "uncharted the lost legacy",
                     platform: "PS4",
                     size: "40 GB",
+                    price: 50,
                     description: "مغامرة لاستكشاف كنوز في الهند."
                 }, {
                     id: 153,
                     name: "toy story 3",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 30,
                     description: "مغامرات مستوحاة من فيلم توي ستوري."
                 }, {
                     id: 154,
                     name: "outlast trinity",
                     platform: "PS4",
                     size: "8 GB",
+                    price: 30,
                     description: "ثلاثية ألعاب رعب نفسية مذهلة."
                 }, {
                     id: 155,
                     name: "blur",
                     platform: "PS4",
                     size: "1 GB",
+                    price: 50,
                     description: "سباقات سيارات سريعة ومليئة بالإثارة."
+                }, {
+                    id: 156,
+                    name: "Chorus of Carcosa",
+                    platform: "PS4",
+                    size: "9 GB",
+                    price: 50,
+                    description: "مغامرة غامضة في عالم كاركوسا المظلم."
+                }, {
+                    id: 157,
+                    name: "journey",
+                    platform: "PS4",
+                    size: "1 GB",
+                    price: 30,
+                    description: "رحلة روحية ساحرة في عالم غامض."
+                }, {
+                    id: 158,
+                    name: "limbo",
+                    platform: "PS4",
+                    size: "200 MB",
+                    price: 30,
+                    description: "لعبة ألغاز ومنصات مظلمة وجذابة."
+                }, {
+                    id: 159,
+                    name: "mafia 2",
+                    platform: "PS4",
+                    size: "13 GB",
+                    price: 50,
+                    description: "مغامرة جريمة وعصابات في أمريكا."
+                }, {
+                    id: 160,
+                    name: "call of duty ops 2",
+                    platform: "PS4",
+                    size: "29 GB",
+                    price: 50,
+                    description: "معارك حربية حديثة في الحرب العالمية الثانية."
+                }, {
+                    id: 161,
+                    name: "darksiders 2",
+                    platform: "PS4",
+                    size: "15 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في عالم نهاية العالم."
+                }, {
+                    id: 162,
+                    name: "stray",
+                    platform: "PS4",
+                    size: "13 GB",
+                    price: 50,
+                    description: "مغامرة قط ضائع في مدينة مستقبلية."
+                }, {
+                    id: 163,
+                    name: "the order 1886",
+                    platform: "PS4",
+                    size: "35 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في لندن الفيكتورية."
                 }, {
                     id: 999,
                     name: "Air Conflicts Secret Wars",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "محاكاة طيران حربية للحربين العالميتين."
                 }, {
                     id: 998,
                     name: "Watch Dogs",
                     platform: "PS3",
                     size: "14 GB",
+                    price: 20,
                     description: "تحكم بشيكاغو بالقرصنة مع آيدن بيرس."
                 }, {
                     id: 997,
                     name: "Iron Sky",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "معارك فضائية ضد غزو نازي من القمر."
                 }, {
                     id: 996,
                     name: "007 Legends",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "أخطر مهمات جيمس بوند."
                 }, {
                     id: 995,
                     name: "RDR1",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "ملحمة الغرب الأمريكي الأولى لجون مارستون."
                 }, {
                     id: 994,
                     name: "Adventure Time",
                     platform: "PS3",
                     size: "3 GB",
+                    price: 20,
                     description: "استكشاف وحل ألغاز في أرض أوو."
                 }, {
                     id: 992,
                     name: "Army of Two",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "تصويب تعاوني وتنسيق بين مرتزقين."
                 }, {
                     id: 991,
                     name: "Assassin's Creed Revelations",
                     platform: "PS3",
                     size: "12 GB",
+                    price: 20,
                     description: "ختام قصة إيزيو أوديتوري."
                 }, {
                     id: 990,
                     name: "Assassin's Creed 2",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "بداية مسيرة إيزيو في إيطاليا."
                 }, {
                     id: 989,
                     name: "Assassin's Creed 3",
                     platform: "PS3",
                     size: "13 GB",
+                    price: 20,
                     description: "الثورة الأمريكية مع المحارب كونور."
                 }, {
                     id: 988,
                     name: "Batman Arkham Origins",
                     platform: "PS3",
                     size: "15 GB",
+                    price: 20,
                     description: "بداية مسيرة باتمان الشاب في غوثام."
                 }, {
                     id: 987,
                     name: "Battlefield 4",
                     platform: "PS3",
                     size: "18 GB",
+                    price: 20,
                     description: "معارك حربية حديثة وتدمير بيئي."
                 }, {
                     id: 986,
                     name: "Little Big Planet",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "لعبة منصات إبداعية مع ساكبوي."
                 }, {
                     id: 985,
                     name: "Ben 10",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "حارب الفضائيين بأشكال أومنيتريكس."
                 }, {
                     id: 984,
                     name: "Brothers in Arms Hells Highway",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "تصويب وتكتيك عسكري واقعي."
                 }, {
                     id: 983,
                     name: "Need for Speed Undercover",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "سباقات واختراق شبكة إجرامية."
                 }, {
                     id: 982,
                     name: "Far Cry 3",
                     platform: "PS3",
                     size: "9 GB",
+                    price: 20,
                     description: "النجاة على جزيرة مع فاس المجنون."
                 }, {
                     id: 981,
                     name: "Rango",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "مغامرات فكاهية للحرباء رانجو."
                 }, {
                     id: 980,
                     name: "Sniper Ghost Warrior",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "تجربة قنص وتسلل واقعية."
                 }, {
                     id: 979,
                     name: "Hitman Absolution",
                     platform: "PS3",
                     size: "14 GB",
+                    price: 20,
                     description: "مهمة شخصية للعميل 47 وتخفٍ ذكي."
                 }, {
                     id: 978,
                     name: "Naruto Shippuden Ultimate Ninja",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "معارك نينجا ملحمية لناروتو شيبودن."
                 }, {
                     id: 977,
                     name: "Sonic All Stars Racing",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "سباقات كارت بشخصيات سيجا."
                 }, {
                     id: 976,
                     name: "Bioshock Infinite",
                     platform: "PS3",
                     size: "12 GB",
+                    price: 20,
                     description: "رحلة إلى مدينة كولومبيا الطائرة."
                 }, {
                     id: 975,
                     name: "PES 13",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "من أفضل أجزاء بيس الكلاسيكية."
                 }, {
                     id: 974,
                     name: "Call of Duty Ops 2",
                     platform: "PS3",
                     size: "16 GB",
+                    price: 20,
                     description: "الحرب الباردة والمستقبل وزومبي."
                 }, {
                     id: 973,
                     name: "Middle Earth Shadow of Mordor",
                     platform: "PS3",
                     size: "12 GB",
+                    price: 20,
                     description: "معركة انتقام في أرض موردور."
                 }, {
                     id: 972,
                     name: "GTA V",
                     platform: "PS3",
                     size: "18 GB",
+                    price: 20,
                     description: "النسخة الأصلية لقراند 5."
                 }, {
                     id: 971,
                     name: "Assassin's Creed lV Black Flag",
                     platform: "PS3",
                     size: "11 GB",
+                    price: 20,
                     description: "القرصنة والمعارك البحرية."
                 }, {
                     id: 970,
                     name: "Rambo",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "تصويب وأكشن ملحمي لرامبو."
                 }, {
                     id: 969,
                     name: "Injustice",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "أبطال دي سي كومكس في عالم مظلم."
                 }, {
                     id: 968,
                     name: "Minecraft PS3 Edition",
                     platform: "PS3",
                     size: "1 GB",
+                    price: 20,
                     description: "النسخة الكلاسيكية لبناء العوالم."
                 }, {
                     id: 967,
                     name: "The Amazing Spider Man 2",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "مغامرة سبايدرمان بشوارع نيويورك."
                 }, {
                     id: 966,
                     name: "Battlefield Hardline",
                     platform: "PS3",
                     size: "14 GB",
+                    price: 20,
                     description: "معارك الشوارع بين الشرطة واللصوص."
                 }, {
                     id: 965,
                     name: "Minecraft Story Mode",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "مغامرة قصصية وتفاعلية."
                 }, {
                     id: 964,
                     name: "PES 18",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "تطوير متميز لسلسلة كرة القدم."
                 }, {
                     id: 963,
                     name: "Ninja Gaiden 3",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "أكشن نينجا بالغة الصعوبة."
                 }, {
                     id: 962,
                     name: "Tekken Tag Tournament 2",
                     platform: "PS3",
                     size: "15 GB",
+                    price: 20,
                     description: "قتال ثنائي حماسي لتيكين."
                 }, {
                     id: 961,
                     name: "Blood Drive",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "قتال سيارات دموية ودهس الزومبي."
                 }, {
                     id: 960,
                     name: "Blur",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "سباقات سيارات مع أسلحة خارقة."
                 }, {
                     id: 959,
                     name: "Lord of Rings War in the North",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "أكشن وتقمص أدوار لعالم سيد الخواتم."
                 }, {
                     id: 958,
                     name: "Batman Arkham City",
                     platform: "PS3",
                     size: "16 GB",
+                    price: 20,
                     description: "تجول في سجن أرخام سيتي الضخم."
                 }, {
                     id: 957,
                     name: "Sonic Generations",
                     platform: "PS3",
                     size: "9 GB",
+                    price: 20,
                     description: "احتفالية بمرور 20 عاماً على سونيك."
                 }, {
                     id: 956,
                     name: "Cars 2",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "أكاديمية التجسس مع برق بنزين."
                 }, {
                     id: 955,
                     name: "Need for Speed Most Wanted",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "مطاردات شوارع ضد الشرطة."
                 }, {
                     id: 954,
                     name: "Dead Space 3",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "رعب وخيال علمي في كوكب متجمد."
                 }, {
                     id: 953,
                     name: "Need for Speed Rivals",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "اختر بين الشرطة أو السائق المتهور."
                 }, {
                     id: 952,
                     name: "Call of Duty Ghosts",
                     platform: "PS3",
                     size: "15 GB",
+                    price: 20,
                     description: "فرقة الأشباح وحرب العصابات."
                 }, {
                     id: 951,
                     name: "Lego Batman 3",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "سافر إلى الفضاء مع فرقة العدالة."
                 }, {
                     id: 950,
                     name: "Ninja Turtles Danger of the Ooze",
                     platform: "PS3",
                     size: "3 GB",
+                    price: 20,
                     description: "منصات وأكشن لتنقية نيويورك."
                 }, {
                     id: 949,
                     name: "2K 15",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "محاكاة كرة السلة الأمريكية."
                 }, {
                     id: 948,
                     name: "Assassin's Creed Rogue",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "شاي كورماك ينقلب على الأساسنز."
                 }, {
                     id: 947,
                     name: "Call of Duty Advanced Warfare",
                     platform: "PS3",
                     size: "15 GB",
+                    price: 20,
                     description: "بدلات خارقة ومعارك مستقبلية."
                 }, {
                     id: 946,
                     name: "Call of Duty Ops 1",
                     platform: "PS3",
                     size: "12 GB",
+                    price: 20,
                     description: "الحرب الباردة ومهمات سرية."
                 }, {
                     id: 945,
                     name: "Call of Duty Modern Warfare 2",
                     platform: "PS3",
                     size: "11 GB",
+                    price: 20,
                     description: "معارك عسكرية ملحمية وعمليات خاصة."
                 }, {
                     id: 944,
                     name: "Call of Duty Modern Warfare 3",
                     platform: "PS3",
                     size: "13 GB",
+                    price: 20,
                     description: "ختام قصة الحرب العالمية الثالثة."
                 }, {
                     id: 943,
                     name: "Cars Race o Rama",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "صمم سيارتك ونافس ببطولات متعددة."
                 }, {
                     id: 942,
                     name: "Lords of Shadow",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "إعادة تخيل لسلسلة كاسلفينيا."
                 }, {
                     id: 941,
                     name: "Dirt 3",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "سباقات رالي طينية وثلجية."
                 }, {
                     id: 940,
                     name: "Dragon Ball Z Burstlimit",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "قتال سريع لدراغون بول زد."
                 }, {
                     id: 939,
                     name: "Driver San Francisco",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "الانتقال الفوري بين السيارات."
                 }, {
                     id: 938,
                     name: "The Evil Within",
                     platform: "PS3",
                     size: "12 GB",
+                    price: 20,
                     description: "رعب بقاء نفسي شديد."
                 }, {
                     id: 937,
                     name: "F1 Race Stars",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "فورمولا 1 كرتونية ومسلية."
                 }, {
                     id: 936,
                     name: "FIFA 19",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "متعة كرة القدم العالمية."
                 }, {
                     id: 935,
                     name: "FIFA Street 3",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "كرة قدم الشوارع الاستعراضية."
                 }, {
                     id: 934,
                     name: "Sega Sonic",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "سباقات ومغامرات كلاسيكية لسونيك."
                 }, {
                     id: 933,
                     name: "God of War 3",
                     platform: "PS3",
                     size: "35 GB",
+                    price: 20,
                     description: "الانتقام من زيوس وجبل أوليمبوس."
                 }, {
                     id: 932,
                     name: "GTA lV",
                     platform: "PS3",
                     size: "12 GB",
+                    price: 20,
                     description: "نيكو بيليك في ليبرتي سيتي."
                 }, {
                     id: 931,
                     name: "Green Lantern",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "استخدم قوى الخاتم السحري."
                 }, {
                     id: 930,
                     name: "Hitman HD",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "حزمة أجزاء الكلاسيكية للعميل 47."
                 }, {
                     id: 929,
                     name: "Ice Age 4",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "مغامرات العصر الجليدي."
                 }, {
                     id: 928,
                     name: "Infamous 2",
                     platform: "PS3",
                     size: "13 GB",
+                    price: 20,
                     description: "طور قواك الكهربائية في نيو ماريه."
                 }, {
                     id: 927,
                     name: "Iron Man 2",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "ارتدِ بدلة توني ستارك الطائرة."
                 }, {
                     id: 926,
                     name: "Avatar",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "استكشف كوكب باندورا الساحر."
                 }, {
                     id: 925,
                     name: "Kung Panda 2",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "حماية وادي السلام مع الباندا بو."
                 }, {
                     id: 924,
                     name: "Lego Marvel Super Heroes",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "أبطال مارفل لإنقاذ نيويورك."
                 }, {
                     id: 923,
                     name: "Little Big Planet Karting",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "سباقات كارت لعوالم ساكبوي."
                 }, {
                     id: 922,
                     name: "Madagascar Kartz",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "سباقات حيوانات مدغشقر."
                 }, {
                     id: 921,
                     name: "Mafia 2",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "حياة العصابات الإيطالية في إمباير باي."
                 }, {
                     id: 920,
                     name: "Max Payne 3",
                     platform: "PS3",
                     size: "25 GB",
+                    price: 20,
                     description: "إطلاق نار بتباطؤ الوقت مع ماكس بين."
                 }, {
                     id: 919,
                     name: "Metal Gear The Phantom Pain",
                     platform: "PS3",
                     size: "12 GB",
+                    price: 20,
                     description: "التسلل في عالم مفتوح وقاعدة الأم."
                 }, {
                     id: 918,
                     name: "Metal Slug 2",
                     platform: "PS3",
                     size: "500 MB",
+                    price: 20,
                     description: "حرب الخليج الكلاسيكية الشهيرة."
                 }, {
                     id: 917,
                     name: "Metro Last Light",
                     platform: "PS3",
                     size: "9 GB",
+                    price: 20,
                     description: "رعب وتصويب بأنفاق المترو المظلمة."
                 }, {
                     id: 916,
                     name: "Midnight Club",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "سباقات شوارع ليلية ومفتوحة."
                 }, {
                     id: 915,
                     name: "Mini Ninja",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "مغامرة نينجا صغيرة ولطيفة."
                 }, {
                     id: 914,
                     name: "Mortal Kombat komplete Edition",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "النسخة الكاملة للعبة القتال الدموية."
                 }, {
                     id: 913,
                     name: "MX vs ATV Alive",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "سباقات دراجات ورباعي وعرة."
                 }, {
                     id: 912,
                     name: "Need for Speed the Run",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "سباق من سان فرانسيسكو إلى نيويورك."
                 }, {
                     id: 911,
                     name: "Ninja Gaiden Sigma 2",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "أكشن وتقطيع نينجا فائقة السرعة."
                 }, {
                     id: 910,
                     name: "Painkiller Hell Damnation",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "تصويب وكلاسيكية ضد شياطين الجحيم."
                 }, {
                     id: 909,
                     name: "Prototype",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "قدرات تحول بايولوجية خارقة."
                 }, {
                     id: 908,
                     name: "PES 19",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "محاكاة كرة قدم كلاسيكية."
                 }, {
                     id: 907,
                     name: "Ratch Clank Future",
                     platform: "PS3",
                     size: "11 GB",
+                    price: 20,
                     description: "مغامرة خيال علمي لراتشيت وكلانك."
                 }, {
                     id: 906,
                     name: "Rayman Origins",
                     platform: "PS3",
                     size: "3 GB",
+                    price: 20,
                     description: "منصات ساحرة ومبهجة الألوان."
                 }, {
                     id: 905,
                     name: "Red Faction",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "تدمير بيئي وهدم المباني بالمتفجرات."
                 }, {
                     id: 904,
                     name: "Resident Evil 6",
                     platform: "PS3",
                     size: "14 GB",
+                    price: 20,
                     description: "قصص متقاطعة لمواجهة فايروس سي."
                 }, {
                     id: 903,
                     name: "Rio",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "ألعاب مصغرة مبهجة مقتبسة من ريو."
                 }, {
                     id: 902,
                     name: "Sniper Elite 3",
                     platform: "PS3",
                     size: "10 GB",
+                    price: 20,
                     description: "حرب القناص السري في إفريقيا."
                 }, {
                     id: 901,
                     name: "Spider Man 3",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "البدلة السوداء وقوى سبايدرمان المدمرة."
                 }, {
                     id: 900,
                     name: "Spongebob Plankton Robotic",
                     platform: "PS3",
                     size: "3 GB",
+                    price: 20,
                     description: "إحباط مخطط بلانكتون بجيش الروبوتات."
                 }, {
                     id: 899,
                     name: "The Incredible Hulk",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "تحكم بالعملاق الأخضر ودمر نيويورك."
                 }, {
                     id: 898,
                     name: "The Smurfs 2",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "إنقاذ سنفورة في باريس."
                 }, {
                     id: 897,
                     name: "The House of the Dead 3",
                     platform: "PS3",
                     size: "3 GB",
+                    price: 20,
                     description: "تصويب أركيدي للقضاء على الزومبي."
                 }, {
                     id: 896,
                     name: "Tomb Raider",
                     platform: "PS3",
                     size: "11 GB",
+                    price: 20,
                     description: "بداية مسيرة لارا كروفت الشابة."
                 }, {
                     id: 895,
                     name: "Top Spin 4",
                     platform: "PS3",
                     size: "6 GB",
+                    price: 20,
                     description: "محاكاة تنس أرضي عميقة وواقعية."
                 }, {
                     id: 894,
                     name: "Transformers Fall of Cybertron",
                     platform: "PS3",
                     size: "7 GB",
+                    price: 20,
                     description: "الحرب الأهلية الأخيرة للأوتوبوتس."
                 }, {
                     id: 893,
                     name: "Up",
                     platform: "PS3",
                     size: "4 GB",
+                    price: 20,
                     description: "مغامرة الجد كارل في البراري."
                 }, {
                     id: 892,
                     name: "Virtua Tennis 4",
                     platform: "PS3",
                     size: "5 GB",
+                    price: 20,
                     description: "تنس ممتع وسريع الإيقاع من سيجا."
                 }, {
                     id: 891,
                     name: "Legends of Troy",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "معارك تاريخية في حرب طروادة."
                 }, {
                     id: 890,
                     name: "2K 17",
                     platform: "PS3",
                     size: "9 GB",
+                    price: 20,
                     description: "كرة السلة الأمريكية الرسمية."
                 }, {
                     id: 889,
                     name: "The Last of Us",
                     platform: "PS3",
                     size: "25 GB",
+                    price: 20,
                     description: "بداية الرحلة الأسطورية لجويل وإيلي."
                 }, {
                     id: 888,
                     name: "The Amazing Spider Man",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "تأرجح بحرية وحارب الجريمة."
                 }, {
                     id: 887,
                     name: "2K 14",
                     platform: "PS3",
                     size: "8 GB",
+                    price: 20,
                     description: "محاكاة كرة السلة السلسة والمحبوبة."
                 }];
 
-                const gamesList = deepFreeze(rawGamesList.map(game => ({
-                    ...game,
-                    price: calculateGamePrice(game.platform, game.size),
-                    genre: getGameGenre(game),
-                    twoPlayer: isTwoPlayerGame(game),
-                    sizeGB: parseSizeToGB(game.size),
-                    searchKey: game.name.toLowerCase()
-                })));
+                const gamesList = deepFreeze(rawGamesList.map(game => {
+                    const basePrice = Number(game.price) || 0;
+                    const isSurcharged = hasArabicSurcharge(game.id);
+                    return {
+                        ...game,
+                        originalPrice: isSurcharged ? 50 : basePrice,
+                        price: isSurcharged ? 60 : basePrice,
+                        isArabicSurcharged: isSurcharged,
+                        genre: getGameGenre(game),
+                        twoPlayer: isTwoPlayerGame(game),
+                        sizeGB: parseSizeToGB(game.size),
+                        searchKey: game.name.toLowerCase()
+                    };
+                }));
 
                 const catalogIndex = new Map();
                 gamesList.forEach(g => catalogIndex.set(g.id, {
@@ -4654,7 +5494,7 @@
                         navigator.clipboard.writeText(phone).catch(() => {});
                     }
                     showToast(`رقم ${entry.label}: ${phone} (تم النسخ وفتح واتساب)`);
-                    const msg = encodeURIComponent(`مرحباً ${entry.label}، أتواصل معكم من متجر PS Store.`);
+                    const msg = encodeURIComponent(`مرحباً ${entry.label}، أتواصل معك من متجر PS Store.`);
                     safeOpenExternalUrl(`https://wa.me/2${phone}?text=${msg}`);
                 }
 
@@ -4683,7 +5523,7 @@
                     const val = parseFloat(inputEl.value);
                     if (isNaN(val) || val < 1 || val > 8000) {
                         playSound("error");
-                        showToast("برجاء إدخال مساحة متبقية صحيحة (من 1 إلى 8000 GB)", true);
+                        showToast("برجاء إدخال مساحة متبقية صحيحة (من 1 إلى 2000 GB)", true);
                         return;
                     }
                     const currentUsedGB = cart.reduce((sum, item) => sum + (item.sizeGB || 0), 0);
@@ -4888,6 +5728,37 @@
                             }
                         }
                     });
+
+                    if (currentDetailItem) {
+                        const detailItem = currentDetailItem.item;
+                        const detailIsOffer = currentDetailItem.isOffer;
+                        const detailInCart = cartIds.has(detailItem.id);
+                        const detailHasSpace = detailIsOffer || ((detailItem.sizeGB || 0) <= remainingGB + 0.001);
+                        const detailAddBtn = document.getElementById('detail-add-btn');
+                        const detailSpaceVal = document.getElementById('detail-space-val');
+                        if (detailAddBtn) {
+                            detailAddBtn.classList.toggle('in-cart', detailInCart);
+                            detailAddBtn.classList.toggle('no-space-btn', !detailInCart && !detailHasSpace);
+                            if (detailInCart) detailAddBtn.innerText = 'في السلة ✓';
+                            else if (!detailHasSpace) detailAddBtn.innerText = 'لا توجد مساحة ⛔';
+                            else detailAddBtn.innerText = 'أضف للسلة';
+                        }
+                        if (detailSpaceVal) {
+                            if (detailIsOffer) {
+                                detailSpaceVal.innerText = '🏷️ عرض خاص';
+                                detailSpaceVal.style.color = 'var(--accent-gold)';
+                            } else if (detailInCart) {
+                                detailSpaceVal.innerText = '📦 محجوزة في الهارد';
+                                detailSpaceVal.style.color = '#6ee7b7';
+                            } else if (detailHasSpace) {
+                                detailSpaceVal.innerText = '✅ تكفي المساحة';
+                                detailSpaceVal.style.color = '#6ee7b7';
+                            } else {
+                                detailSpaceVal.innerText = '⛔ المساحة لا تكفي';
+                                detailSpaceVal.style.color = '#ff9eb0';
+                            }
+                        }
+                    }
                 }
 
                 function onHDDSizeChange() {
@@ -4986,7 +5857,7 @@
                     showToast(`تمت إزالة ${removedCount} عناصر لتناسب المساحة المتاحة ✂️`);
                 }
 
-                function showToast(message, isError = false) {
+                function showToast(message, isError = false, durationMs = 2550) {
                     const container = document.getElementById('toast-container');
                     if (!container) return;
                     if (container.children.length > 2) {
@@ -4995,8 +5866,16 @@
                     const toast = document.createElement('div');
                     toast.className = isError ? 'toast toast-error' : 'toast';
                     toast.textContent = isError ? message : `✨ ${message}`;
+                    if (durationMs !== 2550) {
+                        toast.style.animation = 'slideInLeft 0.25s ease';
+                        setTimeout(() => {
+                            toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+                            toast.style.opacity = '0';
+                            toast.style.transform = 'translate3d(0, 8px, 0)';
+                        }, Math.max(300, durationMs - 250));
+                    }
                     container.appendChild(toast);
-                    setTimeout(() => toast.remove(), 2550);
+                    setTimeout(() => toast.remove(), durationMs);
                 }
 
                 function toggleFavorite(id, btnEl) {
@@ -5167,7 +6046,7 @@
                                 ${buildCardImageHtml(true, offer.id, offer.name)}
                             </div>
                             <div class="card-info-body">
-                                <h3 class="card-title">${highlightedName}</h3>
+                                <h3 class="card-title" data-action="details" data-offer="0" data-id="${game.id}" style="cursor: pointer;">${highlightedName}</h3>
                                 <div class="card-badges-row">
                                     <span class="tag offer">عروض خاصة</span>
                                 </div>
@@ -5244,7 +6123,9 @@
                     const arabicBadgeHtml = isArabic ? `<span class="tag arabic-badge">عربي 🌐</span>` : '';
                     const gameSize = game.size || "غير محدد";
                     const gameSizeGB = game.sizeGB;
-                    const gamePrice = game.price ? `${game.price} ج.م` : "غير محدد";
+                    const gamePriceHtml = game.isArabicSurcharged
+                        ? `<s style="opacity:0.65; margin-left:4px;">${game.originalPrice}</s> ${game.price} ج.م`
+                        : escapeHTML(game.price ? `${game.price} ج.م` : "غير محدد");
                     const isFav = favorites.includes(game.id);
                     const isInCart = cartIds.has(game.id);
                     const hasSpace = gameSizeGB <= remainingGB + 0.001;
@@ -5288,7 +6169,7 @@
                                 ${arabicBadgeHtml}
                             </div>
                             <div class="card-meta-row">
-                                <span class="game-price-badge">💵 ${escapeHTML(gamePrice)}</span>
+                                <span class="game-price-badge">💵 ${gamePriceHtml}</span>
                                 <span class="card-space-pill">💾 ${escapeHTML(gameSize)}</span>
                             </div>
                             ${fitBadgeHtml}
@@ -5305,65 +6186,199 @@
                 attachCardImageFallbacks(grid);
             }
 
-            function showDetailsModal(isOffer, id) {
+            function getSimilarGames(item, isOffer, limit = 6) {
+                if (isOffer) {
+                    return gamesList.slice(0, limit);
+                }
+                const itemArabic = isArabicGame(item.id);
+                const scored = gamesList
+                    .filter(g => g.id !== item.id)
+                    .map(g => {
+                        let score = 0;
+                        if (g.genre === item.genre) score += 10;
+                        if (g.platform === item.platform) score += 5;
+                        if (item.twoPlayer && g.twoPlayer) score += 3;
+                        if (itemArabic && isArabicGame(g.id)) score += 2;
+                        if (Math.abs((g.sizeGB || 0) - (item.sizeGB || 0)) <= 15) score += 1;
+                        return { game: g, score };
+                    })
+                    .sort((a, b) => b.score - a.score);
+                return scored.slice(0, limit).map(s => s.game);
+            }
+
+            function renderSimilarGames(item, isOffer) {
+                const gridEl = document.getElementById('similar-games-grid');
+                if (!gridEl) return;
+                gridEl.innerHTML = '';
+                const similar = getSimilarGames(item, isOffer, 6);
+                const cartIds = new Set(cart.map(c => c.id));
+                const { remainingGB } = getHDDStatus();
+                const fragment = document.createDocumentFragment();
+
+                similar.forEach((game, idx) => {
+                    const tagClass = game.platform.toLowerCase();
+                    const isArabic = isArabicGame(game.id);
+                    const arabicBadgeHtml = isArabic ? `<span class="tag arabic-badge">عربي 🌐</span>` : '';
+                    const gameSize = game.size || "غير محدد";
+                    const gameSizeGB = game.sizeGB;
+                    const gamePriceHtml = game.isArabicSurcharged
+                        ? `<s style="opacity:0.65; margin-left:4px;">${game.originalPrice}</s> ${game.price} ج.م`
+                        : escapeHTML(game.price ? `${game.price} ج.م` : "غير محدد");
+                    const isFav = favorites.includes(game.id);
+                    const isInCart = cartIds.has(game.id);
+                    const hasSpace = gameSizeGB <= remainingGB + 0.001;
+
+                    let btnText = 'أضف للسلة';
+                    let btnClass = 'add-btn';
+                    if (isInCart) {
+                        btnText = 'في السلة ✓';
+                        btnClass += ' in-cart';
+                    } else if (!hasSpace) {
+                        btnText = 'لا توجد مساحة ⛔';
+                        btnClass += ' no-space-btn';
+                    }
+
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.setAttribute('data-item-id', game.id);
+                    card.setAttribute('data-item-size-gb', gameSizeGB.toString());
+                    card.setAttribute('data-is-offer', '0');
+                    card.style.animationDelay = `${idx * 25}ms`;
+                    card.innerHTML = `
+                        <span class="game-size-badge">💾 ${escapeHTML(gameSize)}</span>
+                        <button type="button" class="wishlist-btn ${isFav ? 'active' : ''}" data-action="fav" data-id="${game.id}" title="إضافة للمفضلة">♥</button>
+                        <div class="card-img-wrapper" data-action="details" data-offer="0" data-id="${game.id}" style="cursor: pointer;">
+                            ${buildCardImageHtml(false, game.id, game.name)}
+                        </div>
+                        <div class="card-info-body">
+                            <h3 class="card-title" data-action="details" data-offer="0" data-id="${game.id}" style="cursor: pointer;">${escapeHTML(game.name)}</h3>
+                            <div class="card-badges-row">
+                                <span class="tag ${tagClass}">${escapeHTML(game.platform)}</span>
+                                ${arabicBadgeHtml}
+                            </div>
+                            <div class="card-meta-row">
+                                <span class="game-price-badge">💵 ${gamePriceHtml}</span>
+                                <span class="card-space-pill">💾 ${escapeHTML(gameSize)}</span>
+                            </div>
+                        </div>
+                        <div class="btn-container">
+                            <button type="button" class="${btnClass}" data-action="cart-game" data-id="${game.id}">${btnText}</button>
+                            <button type="button" class="details-btn" data-action="details" data-offer="0" data-id="${game.id}">عرض</button>
+                        </div>
+                    `;
+                    fragment.appendChild(card);
+                });
+
+                gridEl.appendChild(fragment);
+                attachCardImageFallbacks(gridEl);
+            }
+
+            function renderTrailerScreen(item, isOffer) {
+                const screenEl = document.getElementById('detail-trailer-screen');
+                if (!screenEl) return;
+
+                const ytId = !isOffer ? GAME_TRAILER_IDS[item.id] : null;
+                if (ytId) {
+                    screenEl.innerHTML = `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}?rel=0" title="${escapeHTML(item.name)} Trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                    return;
+                }
+
+                screenEl.innerHTML = `
+                    <img id="detail-trailer-backdrop" class="trailer-screen-backdrop" src="" alt="${escapeHTML(item.name)}">
+                    <div class="trailer-screen-overlay" id="detail-trailer-overlay">
+                        <div class="trailer-play-circle">▶</div>
+                        <div class="trailer-screen-label">مشاهدة التريلر الرسمي لـ ${escapeHTML(item.name)}</div>
+                        <div class="trailer-screen-sub">اضغط هنا لتشغيل التريلر</div>
+                    </div>
+                `;
+                const backdropImg = document.getElementById('detail-trailer-backdrop');
+                if (backdropImg) applySmartImage(backdropImg, isOffer, item.id, item.name);
+            }
+
+            function showDetailsModal(isOffer, id, pushHash = true) {
                 const found = getCanonicalItem(id);
                 if (!found || found.isOffer !== Boolean(isOffer)) return;
                 const item = found.item;
 
                 currentModalGameName = item.name;
-                const modal = document.getElementById('details-modal');
-                const modalImg = document.getElementById('modal-img');
-                const modalTitle = document.getElementById('modal-title');
-                const modalTag = document.getElementById('modal-tag');
-                const modalArabicBadge = document.getElementById('modal-arabic-badge');
-                const modalSize = document.getElementById('modal-size');
-                const modalPrice = document.getElementById('modal-price');
-                const modalDesc = document.getElementById('modal-desc');
-                const modalAddBtn = document.getElementById('modal-add-btn');
-                const modalShareBtn = document.getElementById('modal-share-btn');
+                currentDetailItem = { item, isOffer: Boolean(isOffer) };
 
-                if (modalImg) applySmartImage(modalImg, isOffer, item.id, item.name);
-                if (modalTitle) modalTitle.innerText = item.name;
-                if (modalTag) {
-                    modalTag.innerText = isOffer ? "عرض خاص" : `${item.platform}`;
-                    modalTag.className = isOffer ? "tag offer" : `tag ${item.platform.toLowerCase()}`;
+                const gamesSection = document.getElementById('games-section-anchor');
+                const detailPage = document.getElementById('game-detail-page');
+                if (gamesSection) gamesSection.style.display = 'none';
+                if (detailPage) detailPage.classList.add('active');
+
+                const breadcrumbEl = document.getElementById('detail-breadcrumb');
+                if (breadcrumbEl) {
+                    breadcrumbEl.innerHTML = `المتجر / ${escapeHTML(isOffer ? 'عروض' : item.platform)} / <span>${escapeHTML(item.name)}</span>`;
                 }
-                if (modalArabicBadge) {
-                    modalArabicBadge.style.display = (!isOffer && isArabicGame(item.id)) ? 'inline-block' : 'none';
+
+                const coverImg = document.getElementById('detail-cover-img');
+                const titleEl = document.getElementById('detail-title');
+                const tagEl = document.getElementById('detail-tag');
+                const arabicBadge = document.getElementById('detail-arabic-badge');
+                const coopBadge = document.getElementById('detail-coop-badge');
+                const genreBadge = document.getElementById('detail-genre-badge');
+                const priceVal = document.getElementById('detail-price-val');
+                const sizeVal = document.getElementById('detail-size-val');
+                const arabicNote = document.getElementById('detail-arabic-price-note');
+                const descEl = document.getElementById('detail-desc');
+                const favBtn = document.getElementById('detail-fav-btn');
+                const addBtn = document.getElementById('detail-add-btn');
+                const shareBtn = document.getElementById('detail-share-btn');
+
+                if (coverImg) applySmartImage(coverImg, isOffer, item.id, item.name);
+                if (titleEl) titleEl.innerText = item.name;
+                if (tagEl) {
+                    tagEl.innerText = isOffer ? "عرض خاص" : item.platform;
+                    tagEl.className = isOffer ? "tag offer" : `tag ${item.platform.toLowerCase()}`;
                 }
-                if (modalSize) modalSize.innerText = isOffer ? `🏷️ ${item.size}` : `💾 ${item.size || 'غير محدد'}`;
-                if (modalPrice) modalPrice.innerText = `💵 ${item.price ? item.price + ' ج.م' : 'غير محدد'}`;
-                if (modalDesc) modalDesc.innerText = item.description || "لا تتوفر تفاصيل إضافية.";
-
-                if (modalAddBtn) {
-                    const isInCart = !!cart.find(c => c.id === item.id);
-                    const { remainingGB } = getHDDStatus();
-                    const gameSizeGB = isOffer ? 0 : item.sizeGB;
-                    const hasSpace = isOffer || (gameSizeGB <= remainingGB + 0.001);
-
-                    modalAddBtn.classList.toggle('in-cart', isInCart);
-                    modalAddBtn.classList.toggle('no-space-btn', !isInCart && !hasSpace);
-                    if (isInCart) {
-                        modalAddBtn.innerText = 'في السلة ✓';
-                    } else if (!hasSpace) {
-                        modalAddBtn.innerText = 'لا توجد مساحة ⛔';
+                if (arabicBadge) {
+                    arabicBadge.style.display = (!isOffer && isArabicGame(item.id)) ? 'inline-block' : 'none';
+                }
+                if (coopBadge) {
+                    coopBadge.style.display = (!isOffer && item.twoPlayer) ? 'inline-block' : 'none';
+                }
+                if (genreBadge) {
+                    if (!isOffer && item.genre) {
+                        genreBadge.style.display = 'inline-block';
+                        genreBadge.innerText = `التصنيف: ${item.genre}`;
                     } else {
-                        modalAddBtn.innerText = 'أضف للسلة';
+                        genreBadge.style.display = 'none';
                     }
+                }
+                if (sizeVal) sizeVal.innerText = isOffer ? item.size : (item.size || 'غير محدد');
+                if (arabicNote) {
+                    arabicNote.style.display = (!isOffer && item.isArabicSurcharged) ? 'block' : 'none';
+                }
+                if (priceVal) {
+                    if (!isOffer && item.isArabicSurcharged) {
+                        priceVal.innerHTML = `<s style="opacity:0.65; margin-left:4px;">${item.originalPrice}</s> ${item.price} ج.م`;
+                    } else {
+                        priceVal.innerText = item.price ? `${item.price} ج.م` : 'غير محدد';
+                    }
+                }
+                if (descEl) descEl.innerText = item.description || "لا تتوفر تفاصيل إضافية.";
 
-                    modalAddBtn.onclick = function() {
+                if (favBtn) {
+                    favBtn.classList.toggle('active', favorites.includes(item.id));
+                    favBtn.onclick = function() {
+                        toggleFavorite(item.id, favBtn);
+                    };
+                }
+
+                if (addBtn) {
+                    addBtn.onclick = function() {
                         if (isOffer) {
-                            toggleCartOffer(item.id, modalAddBtn);
-                            closeDetails();
+                            toggleCartOffer(item.id, addBtn);
                         } else {
-                            const updated = toggleCartGame(item.id, modalAddBtn);
-                            if (updated) closeDetails();
+                            toggleCartGame(item.id, addBtn);
                         }
                     };
                 }
 
-                if (modalShareBtn) {
-                    modalShareBtn.onclick = function() {
+                if (shareBtn) {
+                    shareBtn.onclick = function() {
                         if (!canPerformAction('modal-share', 350)) return;
                         playSound('click');
                         const baseUrl = window.location.href.split('#')[0];
@@ -5374,10 +6389,18 @@
                     };
                 }
 
-                if (modal) {
-                    modal.style.display = 'flex';
-                    document.body.classList.add('modal-open');
+                renderTrailerScreen(item, isOffer);
+                renderSimilarGames(item, isOffer);
+                syncAddButtonsState();
+
+                if (pushHash) {
+                    const targetHash = `#${isOffer ? 'offer' : 'game'}=${item.id}`;
+                    if (window.location.hash !== targetHash) {
+                        history.pushState({ view: 'detail', isOffer, id: item.id }, document.title, targetHash);
+                    }
                 }
+
+                window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
             function launchTrailerInModal() {
@@ -5385,16 +6408,24 @@
                 playSound('click');
                 const safeQuery = sanitizeUserText(currentModalGameName, 80);
                 if (!safeQuery) return;
-                const query = encodeURIComponent(`${safeQuery} PS4 gameplay trailer`);
+                const platformHint = (currentDetailItem && !currentDetailItem.isOffer) ? currentDetailItem.item.platform : 'PS4';
+                const query = encodeURIComponent(`${safeQuery} ${platformHint} gameplay trailer`);
                 safeOpenExternalUrl(`https://www.youtube.com/results?search_query=${query}`);
             }
 
-            function closeDetails() {
+            function closeDetails(skipHistoryPush = false) {
                 playSound('click');
+                currentDetailItem = null;
+                const gamesSection = document.getElementById('games-section-anchor');
+                const detailPage = document.getElementById('game-detail-page');
                 const modal = document.getElementById('details-modal');
                 if (modal) modal.style.display = 'none';
                 document.body.classList.remove('modal-open');
-                if (window.location.hash) {
+                if (detailPage) detailPage.classList.remove('active');
+                if (gamesSection) gamesSection.style.display = 'block';
+                const trailerScreen = document.getElementById('detail-trailer-screen');
+                if (trailerScreen) trailerScreen.innerHTML = '';
+                if (!skipHistoryPush && window.location.hash) {
                     history.pushState("", document.title, window.location.pathname + window.location.search);
                 }
             }
@@ -5508,7 +6539,11 @@
                     saveCartToLocalStorage();
                     updateCartUI();
                     triggerFlyToCartAnimation(btnEl);
-                    showToast(`تمت إضافة "${game.name}" (${game.size}) إلى السلة 🛒`);
+                    if (game.isArabicSurcharged) {
+                        showToast(`🌐 "${game.name}": اللعبة في الأصل 50 ج.م وبسبب التعريب أصبحت 60 ج.م 🛒`, false, 4500);
+                    } else {
+                        showToast(`تمت إضافة "${game.name}" (${game.size}) إلى السلة 🛒`);
+                    }
                 }
                 return true;
             }
@@ -5881,6 +6916,14 @@
                     });
                 }
 
+                const headerContactRow = document.querySelector('.header-contact-row');
+                if (headerContactRow) {
+                    headerContactRow.addEventListener('click', (e) => {
+                        const btn = e.target.closest('.header-contact-btn[data-contact-key]');
+                        if (btn) handleTickerContactClick(btn.getAttribute('data-contact-key'));
+                    });
+                }
+
                 const applyCustomHddBtn = document.getElementById('apply-custom-hdd-btn');
                 if (applyCustomHddBtn) applyCustomHddBtn.addEventListener('click', applyCustomFreeSpace);
 
@@ -5956,6 +6999,56 @@
                         }
                     });
                 }
+
+                const detailBackBtn = document.getElementById('detail-back-btn');
+                if (detailBackBtn) detailBackBtn.addEventListener('click', () => closeDetails(false));
+
+                const detailTrailerScreen = document.getElementById('detail-trailer-screen');
+                if (detailTrailerScreen) {
+                    detailTrailerScreen.addEventListener('click', (e) => {
+                        if (e.target.closest('iframe')) return;
+                        launchTrailerInModal();
+                    });
+                    detailTrailerScreen.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            launchTrailerInModal();
+                        }
+                    });
+                }
+
+                const detailYtBtn = document.getElementById('detail-youtube-external-btn');
+                if (detailYtBtn) detailYtBtn.addEventListener('click', launchTrailerInModal);
+
+                const similarGridEl = document.getElementById('similar-games-grid');
+                if (similarGridEl) {
+                    similarGridEl.addEventListener('click', (e) => {
+                        const actionEl = e.target.closest('[data-action]');
+                        if (!actionEl) return;
+                        const action = actionEl.getAttribute('data-action');
+                        const id = parseInt(actionEl.getAttribute('data-id'), 10);
+                        if (action === 'fav') {
+                            e.stopPropagation();
+                            toggleFavorite(id, actionEl);
+                        } else if (action === 'cart-game') {
+                            toggleCartGame(id, actionEl);
+                        } else if (action === 'details') {
+                            playSound('click');
+                            showDetailsModal(false, id);
+                        }
+                    });
+                }
+
+                window.addEventListener('popstate', () => {
+                    const h = window.location.hash;
+                    if (/^#game=[0-9]{1,6}$/.test(h)) {
+                        showDetailsModal(false, parseInt(h.slice(6), 10), false);
+                    } else if (/^#offer=[0-9]{1,6}$/.test(h)) {
+                        showDetailsModal(true, parseInt(h.slice(7), 10), false);
+                    } else if (currentDetailItem) {
+                        closeDetails(true);
+                    }
+                });
 
                 const modalEl = document.getElementById('details-modal');
                 const modalCloseBtn = document.getElementById('modal-close-btn');
@@ -6086,6 +7179,61 @@
                 updateCartUI();
                 renderGames();
             });
+
+            // نظام العمل بدون إنترنت (Offline Cache & Service Worker)
+            function updateNetworkStatusUI() {
+                const isOffline = !navigator.onLine;
+                document.body.classList.toggle('is-offline', isOffline);
+                const badge = document.getElementById('offline-cache-status');
+                if (badge) {
+                    if (isOffline) {
+                        badge.innerText = '📴 وضع الأوفلاين نشط (يعمل بدون إنترنت)';
+                    } else if (badge.dataset.cached === '1') {
+                        badge.innerText = '✅ جاهز للعمل بدون إنترنت (Offline Ready)';
+                    }
+                }
+            }
+
+            window.addEventListener('online', () => {
+                updateNetworkStatusUI();
+                showToast('عادت شبكة الإنترنت! يمكنك الآن إرسال طلبك عبر واتساب 🌐');
+            });
+
+            window.addEventListener('offline', () => {
+                updateNetworkStatusUI();
+                showToast('انقطع الاتصال بالإنترنت — تم تفعيل وضع الأوفلاين تلقائياً 📴', true, 4000);
+            });
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('./sw.js', { scope: './' })
+                        .then((registration) => {
+                            const badge = document.getElementById('offline-cache-status');
+                            if (badge) {
+                                badge.dataset.cached = '1';
+                                updateNetworkStatusUI();
+                            }
+                            registration.addEventListener('updatefound', () => {
+                                const newWorker = registration.installing;
+                                if (!newWorker) return;
+                                newWorker.addEventListener('statechange', () => {
+                                    if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                                        showToast('تم تحديث بيانات المتجر في الكاش بنجاح 🔄');
+                                    }
+                                });
+                            });
+                        })
+                        .catch(() => {
+                            const badge = document.getElementById('offline-cache-status');
+                            if (badge) badge.style.display = 'none';
+                        });
+                });
+            } else {
+                const badge = document.getElementById('offline-cache-status');
+                if (badge) badge.style.display = 'none';
+            }
+
+            updateNetworkStatusUI();
         })();
     </script>
 </body>
