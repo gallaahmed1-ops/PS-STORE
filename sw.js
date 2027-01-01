@@ -1,75 +1,159 @@
-// PS STORE - Offline Service Worker (v1.2 - ID-based Catalog Images with jpg, png, webp)
-const CACHE_NAME = 'ps-store-offline-v3';
+// PS STORE - Offline Service Worker (v2.0)
+// كاش مفصول (ملفات الموقع + صور الألعاب) + تحميل ذكي متسلسل للامتدادات + تقارير تقدم
+
+const STATIC_CACHE = 'ps-store-static-v4';
+const IMAGE_CACHE = 'ps-store-images-v4';
+const KEEP_CACHES = new Set([STATIC_CACHE, IMAGE_CACHE]);
+
 const CORE_ASSETS = [
     './',
     './index.html'
 ];
 
 const IMAGE_EXTENSIONS = ['jpg', 'png', 'webp'];
+const PRECACHE_CONCURRENCY = 6;
+const NAVIGATION_TIMEOUT_MS = 4500;
 
-// قائمة المعرّفات (IDs) الافتراضية للكتالوج والعروض
+// قائمة المعرّفات الافتراضية المطابقة لكتالوج المتجر الحالي (PS4: 1..182, PS3: 887..999, Offers)
 const DEFAULT_CATALOG_IDS = [
-    'offer_9999', 'offer_9998', '9999', '9998',
-    ...Array.from({ length: 163 }, (_, i) => String(i + 1)),
+    'offer_9999',
+    'offer_9998',
+    ...Array.from({ length: 182 }, (_, i) => String(i + 1)),
     ...Array.from({ length: 113 }, (_, i) => String(999 - i))
 ];
 
 let currentCatalogIds = [...DEFAULT_CATALOG_IDS];
+let isPrecaching = false;
+let pendingPrecacheIds = null;
 
-// تحويل الـ ID إلى قائمة مسارات بالامتدادات (jpg, png, webp)
-function getUrlsForId(rawId) {
-    const cleanId = String(rawId || '').trim();
-    if (!cleanId) return [];
+// صورة SVG بديلة خفيفة تُعرض تلقائياً عند عدم توفر صورة اللعبة في الكاش وقت الأوفلاين
+const OFFLINE_IMAGE_SVG = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="300" viewBox="0 0 240 300">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="300" rx="14" fill="url(#bg)"/>
+  <circle cx="120" cy="128" r="36" fill="none" stroke="#00f0ff" stroke-opacity="0.35" stroke-width="3"/>
+  <path d="M104 128h32M120 112v32" stroke="#00f0ff" stroke-opacity="0.45" stroke-width="4" stroke-linecap="round"/>
+  <text x="120" y="196" fill="#94a3b8" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="middle">PS STORE</text>
+  <text x="120" y="218" fill="#64748b" font-family="sans-serif" font-size="11" text-anchor="middle">غير محفوظة أوفلاين</text>
+</svg>`;
 
-    // إذا كان المعرّف يحتوي بالفعل على امتداد، نستخدمه كما هو مع إتاحة الامتدادات الأخرى لنفس الاسم الأساسي
-    const extMatch = cleanId.match(/\.(jpg|jpeg|png|webp)$/i);
-    const baseId = extMatch ? cleanId.replace(/\.(jpg|jpeg|png|webp)$/i, '') : cleanId;
+function normalizeBaseId(rawId) {
+    const clean = String(rawId || '').trim();
+    if (!clean) return '';
+    return clean.replace(/\.(jpg|jpeg|png|webp)$/i, '');
+}
 
+function getCandidateUrlsForId(rawId) {
+    const baseId = normalizeBaseId(rawId);
+    if (!baseId) return [];
     const urls = IMAGE_EXTENSIONS.map((ext) => `./images/${baseId}.${ext}`);
-
-    // في حال كان ID عروض ولم يبدأ بـ offer_ نضيف أيضاً مسار offer_ كاحتمال إضافي
     if (!baseId.startsWith('offer_') && /^999[89]$/.test(baseId)) {
         IMAGE_EXTENSIONS.forEach((ext) => {
             urls.push(`./images/offer_${baseId}.${ext}`);
         });
     }
-
     return [...new Set(urls)];
 }
 
-function buildCatalogImagesFromIds(ids = currentCatalogIds) {
-    const list = Array.isArray(ids) && ids.length > 0 ? ids : DEFAULT_CATALOG_IDS;
-    const allUrls = [];
-    for (const id of list) {
-        allUrls.push(...getUrlsForId(id));
-    }
-    return [...new Set(allUrls)];
+async function broadcastToClients(message) {
+    try {
+        const clients = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        for (const client of clients) {
+            client.postMessage(message);
+        }
+    } catch (_) {}
 }
 
-async function precacheImagesInBackground(cache, ids = currentCatalogIds) {
-    const catalogImages = buildCatalogImagesFromIds(ids);
-    const batchSize = 15;
+// فحص سريع إذا كان أي امتداد لنفس المعرّف محفوظاً مسبقاً في الكاش
+async function hasCachedImageForId(cache, baseId) {
+    const candidates = getCandidateUrlsForId(baseId);
+    for (const url of candidates) {
+        const hit = await cache.match(url);
+        if (hit) return true;
+    }
+    return false;
+}
 
-    for (let i = 0; i < catalogImages.length; i += batchSize) {
-        const batch = catalogImages.slice(i, i + batchSize);
-        await Promise.all(
-            batch.map(async(url) => {
-                try {
-                    const existing = await cache.match(url);
-                    if (existing) return;
-                    const res = await fetch(url, { cache: 'no-cache' });
-                    if (res && (res.ok || res.type === 'opaque')) {
-                        await cache.put(url, res);
-                    }
-                } catch (_) {
-                    // تجاهل الامتدادات غير الموجودة لهذا الـ ID دون إيقاف بقية التحميل
+// جلب وتخزين صورة واحدة للـ ID بالتتابع (يتوقف فور إيجاد أول امتداد متوفر لمنع 404 مكررة)
+async function cacheSingleImageById(cache, baseId) {
+    const alreadyCached = await hasCachedImageForId(cache, baseId);
+    if (alreadyCached) return true;
+
+    const candidates = getCandidateUrlsForId(baseId);
+    for (const url of candidates) {
+        try {
+            const res = await fetch(url, { cache: 'default' });
+            if (res && (res.ok || res.type === 'opaque')) {
+                await cache.put(url, res);
+                return true;
+            }
+        } catch (_) {
+            // إذا انقطع الإنترنت نتوقف عن المحاولة فوراً لهذا المعرّف
+            break;
+        }
+    }
+    return false;
+}
+
+// تحميل صور الكتالوج في الخلفية بعدد اتصالات محدود (Worker Pool) دون حجب تثبيت الـ SW
+async function precacheImagesInBackground(ids = currentCatalogIds) {
+    const uniqueIds = [...new Set((Array.isArray(ids) && ids.length > 0 ? ids : DEFAULT_CATALOG_IDS).map(normalizeBaseId).filter(Boolean))];
+    if (uniqueIds.length === 0) return;
+
+    if (isPrecaching) {
+        pendingPrecacheIds = uniqueIds;
+        return;
+    }
+
+    isPrecaching = true;
+    const total = uniqueIds.length;
+    let index = 0;
+    let done = 0;
+    let cachedCount = 0;
+
+    try {
+        const cache = await caches.open(IMAGE_CACHE);
+
+        async function worker() {
+            while (index < total) {
+                const currentIdx = index++;
+                const baseId = uniqueIds[currentIdx];
+                const ok = await cacheSingleImageById(cache, baseId);
+                done += 1;
+                if (ok) cachedCount += 1;
+
+                if (done % 15 === 0 || done === total) {
+                    await broadcastToClients({
+                        type: 'PRECACHE_PROGRESS',
+                        done,
+                        total,
+                        cached: cachedCount,
+                        isComplete: done === total
+                    });
                 }
-            })
+            }
+        }
+
+        const workers = Array.from(
+            { length: Math.min(PRECACHE_CONCURRENCY, total) },
+            () => worker()
         );
+        await Promise.all(workers);
+    } finally {
+        isPrecaching = false;
+        if (pendingPrecacheIds) {
+            const nextIds = pendingPrecacheIds;
+            pendingPrecacheIds = null;
+            precacheImagesInBackground(nextIds);
+        }
     }
 }
 
-// محاولة إيجاد صورة لنفس الـ ID بامتداد بديل (jpg / png / webp) عند فشل الامتداد المطلوب
+// محاولة إيجاد صورة لنفس الـ ID بامتداد بديل (الكاش أولاً ثم الشبكة)
 async function resolveImageByIdFallback(request, cache) {
     const url = new URL(request.url);
     const match = url.pathname.match(/^(.*\/images\/)([^/]+)\.(jpg|jpeg|png|webp)$/i);
@@ -80,11 +164,13 @@ async function resolveImageByIdFallback(request, cache) {
         .filter((ext) => ext.toLowerCase() !== requestedExt.toLowerCase())
         .map((ext) => `${url.origin}${prefix}${baseName}.${ext}`);
 
+    // 1. الكاش أولاً (فوري وأوفلاين)
     for (const candidateUrl of candidates) {
         const cachedAlt = await cache.match(candidateUrl);
         if (cachedAlt) return cachedAlt;
     }
 
+    // 2. الشبكة فقط عند توفر الامتداد البديل
     for (const candidateUrl of candidates) {
         try {
             const netAlt = await fetch(candidateUrl);
@@ -93,59 +179,97 @@ async function resolveImageByIdFallback(request, cache) {
                 return netAlt;
             }
         } catch (_) {
-            // متابعة تجربة الامتداد التالي
+            break;
         }
     }
 
     return null;
 }
 
-// تثبيت الكاش وتخزين الصفحة الرئيسية فوراً + تحميل صور الكتالوج في الخلفية
+function fetchWithTimeout(request, timeoutMs) {
+    return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => reject(new Error('network-timeout')), timeoutMs);
+        fetch(request)
+            .then((res) => {
+                clearTimeout(timer);
+                resolve(res);
+            })
+            .catch((err) => {
+                clearTimeout(timer);
+                reject(err);
+            });
+    });
+}
+
+// 1. التثبيت: تخزين الملفات الأساسية فقط لسرعة التفعيل وعدم فشل التثبيت على الموبايل
 self.addEventListener('install', (event) => {
     self.skipWaiting();
     event.waitUntil(
-        caches.open(CACHE_NAME).then(async(cache) => {
-            await cache.addAll(CORE_ASSETS).catch(() => {});
-            await precacheImagesInBackground(cache, currentCatalogIds);
+        caches.open(STATIC_CACHE).then(async (cache) => {
+            await Promise.allSettled(
+                CORE_ASSETS.map((asset) => cache.add(asset))
+            );
         })
     );
 });
 
-// تفعيل الكاش وحذف أي إصدارات قديمة تلقائياً
+// 2. التفعيل: تنظيف الإصدارات القديمة فقط مع الحفاظ على كاش الصور السليم
 self.addEventListener('activate', (event) => {
     event.waitUntil(
-        caches.keys().then((cacheNames) => {
-            return Promise.all(
+        (async () => {
+            if (self.registration && self.registration.navigationPreload) {
+                try {
+                    await self.registration.navigationPreload.enable();
+                } catch (_) {}
+            }
+
+            const cacheNames = await caches.keys();
+            await Promise.all(
                 cacheNames
-                .filter((name) => name !== CACHE_NAME)
-                .map((name) => caches.delete(name))
+                    .filter((name) => !KEEP_CACHES.has(name))
+                    .map((name) => caches.delete(name))
             );
-        }).then(() => self.clients.claim())
+
+            await self.clients.claim();
+        })()
     );
 });
 
-// استقبال أوامر من الصفحة لتحديث الـ IDs أو إعادة تحميل صور الكتالوج
+// 3. استقبال الأوامر من الصفحة
 self.addEventListener('message', (event) => {
-    if (!event.data) return;
+    const data = event.data;
+    if (!data) return;
 
-    if (event.data.type === 'SET_CATALOG_IDS' && Array.isArray(event.data.ids)) {
-        currentCatalogIds = event.data.ids;
-        event.waitUntil(
-            caches.open(CACHE_NAME).then((cache) => precacheImagesInBackground(cache, currentCatalogIds))
-        );
+    if (data.type === 'SET_CATALOG_IDS' || data.type === 'PRECACHE_ALL_IMAGES') {
+        if (Array.isArray(data.ids) && data.ids.length > 0) {
+            currentCatalogIds = data.ids;
+        }
+        event.waitUntil(precacheImagesInBackground(currentCatalogIds));
+        return;
     }
 
-    if (event.data.type === 'PRECACHE_ALL_IMAGES') {
-        if (Array.isArray(event.data.ids) && event.data.ids.length > 0) {
-            currentCatalogIds = event.data.ids;
-        }
+    if (data.type === 'GET_CACHE_STATUS') {
         event.waitUntil(
-            caches.open(CACHE_NAME).then((cache) => precacheImagesInBackground(cache, currentCatalogIds))
+            caches.open(IMAGE_CACHE).then(async (cache) => {
+                const keys = await cache.keys();
+                await broadcastToClients({
+                    type: 'CACHE_STATUS',
+                    cachedImagesCount: keys.length,
+                    isPrecaching
+                });
+            })
+        );
+        return;
+    }
+
+    if (data.type === 'CLEAR_IMAGE_CACHE') {
+        event.waitUntil(
+            caches.delete(IMAGE_CACHE).then(() => broadcastToClients({ type: 'IMAGE_CACHE_CLEARED' }))
         );
     }
 });
 
-// استراتيجية ذكية للتعامل مع الطلبات (HTML + صور الألعاب بالـ ID والامتدادات + خطوط Google)
+// 4. استراتيجية التعامل مع الطلبات
 self.addEventListener('fetch', (event) => {
     const req = event.request;
     if (req.method !== 'GET') return;
@@ -159,53 +283,77 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
-    // 1. لصفحات HTML: الشبكة أولاً لتحديث قائمة الألعاب، والرجوع للكاش عند انقطاع الإنترنت
+    // أ) صفحات HTML: الشبكة أولاً مع مهلة زمنية سريعة، ثم الرجوع للكاش
     if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
         event.respondWith(
-            fetch(req)
-            .then((networkResponse) => {
-                if (networkResponse && networkResponse.ok) {
-                    const copy = networkResponse.clone();
-                    caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+            (async () => {
+                const staticCache = await caches.open(STATIC_CACHE);
+                try {
+                    const preloadRes = await event.preloadResponse;
+                    const networkRes = preloadRes || await fetchWithTimeout(req, NAVIGATION_TIMEOUT_MS);
+                    if (networkRes && networkRes.ok) {
+                        await staticCache.put(req, networkRes.clone());
+                    }
+                    return networkRes;
+                } catch (_) {
+                    return (
+                        (await staticCache.match(req)) ||
+                        (await staticCache.match('./index.html')) ||
+                        (await staticCache.match('./'))
+                    );
                 }
-                return networkResponse;
-            })
-            .catch(() => {
-                return caches.match(req).then((cached) => cached || caches.match('./index.html'));
-            })
+            })()
         );
         return;
     }
 
-    // 2. للصور والخطوط وملفات الموقع
-    if (isImage || isGoogleFonts || isSameOrigin) {
+    // ب) صور الألعاب: الكاش أولاً (IMAGE_CACHE) مع امتداد بديل وصورة SVG احتياطية عند الأوفلاين
+    if (isImage) {
         event.respondWith(
-            caches.open(CACHE_NAME).then(async(cache) => {
-                const cachedResponse = await cache.match(req);
-                if (cachedResponse) {
-                    return cachedResponse;
-                }
+            (async () => {
+                const imgCache = await caches.open(IMAGE_CACHE);
+                const cached = await imgCache.match(req);
+                if (cached) return cached;
 
                 try {
-                    const networkResponse = await fetch(req);
-                    if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
-                        await cache.put(req, networkResponse.clone());
-                        return networkResponse;
+                    const netRes = await fetch(req);
+                    if (netRes && (netRes.ok || netRes.type === 'opaque')) {
+                        await imgCache.put(req, netRes.clone());
+                        return netRes;
                     }
                 } catch (_) {
-                    // سنحاول الامتدادات البديلة للصورة إن وُجدت
+                    // سنبحث في الامتدادات البديلة
                 }
 
-                if (isImage) {
-                    const fallbackImage = await resolveImageByIdFallback(req, cache);
-                    if (fallbackImage) {
-                        return fallbackImage;
-                    }
-                    return new Response('', { status: 404, statusText: 'Image ID Not Found in jpg/png/webp' });
-                }
+                const altImage = await resolveImageByIdFallback(req, imgCache);
+                if (altImage) return altImage;
 
-                return new Response('', { status: 404, statusText: 'Offline Not Cached' });
-            })
+                // صورة SVG خفيفة بدلاً من أيقونة صورة مكسورة
+                return new Response(OFFLINE_IMAGE_SVG, {
+                    status: 200,
+                    headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' }
+                });
+            })()
         );
+        return;
     }
+
+    // ج) الخطوط وبقية ملفات الموقع: الكاش أولاً مع التحديث في الخلفية
+    event.respondWith(
+        (async () => {
+            const staticCache = await caches.open(STATIC_CACHE);
+            const cached = await staticCache.match(req);
+            if (cached) return cached;
+
+            try {
+                const netRes = await fetch(req);
+                if (netRes && (netRes.ok || netRes.type === 'opaque')) {
+                    await staticCache.put(req, netRes.clone());
+                    return netRes;
+                }
+            } catch (_) {}
+
+            return new Response('', { status: 503, statusText: 'Offline Not Cached' });
+        })()
+    );
 });
