@@ -101,7 +101,7 @@
             min-height: 100vh;
             overflow-x: hidden;
             background-image: radial-gradient(circle at 15% 15%, rgba(0, 112, 209, 0.14) 0%, transparent 45%), radial-gradient(circle at 85% 85%, rgba(112, 0, 255, 0.12) 0%, transparent 45%);
-            background-attachment: fixed;
+            background-attachment: scroll;
             transition: background-color 0.35s ease, color 0.25s ease;
         }
         /* خلفية رموز بلايستيشن: إكس، أو، مربع، مثلث */
@@ -1240,6 +1240,186 @@
             font-weight: 800;
             position: relative;
             z-index: 2;
+        }
+        
+        .tag.ps5 {
+            background: rgba(248, 250, 252, 0.16);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.18);
+        }
+        
+        .ps5-coming-banner {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 22px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(0, 112, 209, 0.22) 55%, rgba(112, 0, 255, 0.18) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+            margin-bottom: 4px;
+        }
+        
+        .ps5-coming-banner-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 900;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .ps5-coming-banner-sub {
+            margin: 4px 0 0 0;
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+        
+        .ps5-coming-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+            color: #ffffff;
+            background: rgba(0, 112, 209, 0.35);
+            border: 1px solid rgba(0, 240, 255, 0.55);
+            box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+        }
+        
+        .card.coming-soon-card {
+            cursor: default;
+            user-select: none;
+            border-color: rgba(255, 255, 255, 0.14);
+        }
+        
+        .card.coming-soon-card:hover {
+            transform: translate3d(0, -3px, 0);
+            border-color: rgba(0, 240, 255, 0.45);
+        }
+        
+        .coming-soon-cover {
+            position: relative;
+            height: 240px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            background: #0c1220;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .coming-soon-blur-art {
+            position: absolute;
+            inset: -14px;
+            filter: blur(11px) saturate(1.25);
+            transform: scale(1.08);
+            opacity: 0.72;
+        }
+        
+        .coming-soon-blur-art::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.42), transparent 50%), radial-gradient(circle at 75% 75%, rgba(0, 240, 255, 0.3), transparent 52%);
+        }
+        
+        .coming-soon-blur-art::after {
+            content: '';
+            position: absolute;
+            left: 18%;
+            right: 18%;
+            bottom: 24%;
+            height: 26%;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.18);
+            transform: rotate(-4deg);
+        }
+        
+        .coming-soon-frost {
+            position: absolute;
+            inset: 0;
+            background: rgba(7, 10, 18, 0.38);
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            z-index: 2;
+        }
+        
+        .coming-soon-badge {
+            padding: 7px 18px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 900;
+            color: #ffffff;
+            background: rgba(7, 9, 14, 0.78);
+            border: 1px solid rgba(0, 240, 255, 0.65);
+            box-shadow: 0 0 18px rgba(0, 240, 255, 0.28);
+            letter-spacing: 0.5px;
+        }
+        
+        .coming-soon-lock {
+            font-size: 26px;
+            filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
+        }
+        
+        .coming-soon-title-bar {
+            height: 15px;
+            width: 78%;
+            margin: 14px auto 8px auto;
+            border-radius: 999px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.08));
+            filter: blur(2.2px);
+        }
+        
+        .coming-soon-meta-blur {
+            filter: blur(2px);
+            opacity: 0.7;
+        }
+        
+        .add-btn.coming-soon-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #cbd5e1;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            box-shadow: none;
+            cursor: default;
+        }
+        
+        .add-btn.coming-soon-btn:hover {
+            transform: none;
+            filter: none;
+        }
+        
+        .grid.list-view .coming-soon-cover {
+            width: 68px;
+            height: 84px;
+            flex-shrink: 0;
+        }
+        
+        .grid.list-view .coming-soon-lock {
+            font-size: 18px;
+        }
+        
+        .grid.list-view .coming-soon-badge {
+            padding: 2px 8px;
+            font-size: 10px;
+        }
+        
+        .grid.list-view .coming-soon-title-bar {
+            margin: 0;
+            width: 160px;
         }
         
         .tag.ps4 {
@@ -2557,8 +2737,8 @@
             grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
             gap: 18px;
         }
-
         /* شريط حالة الاتصال والأوفلاين */
+        
         .offline-status-banner {
             display: none;
             background: linear-gradient(90deg, #b91c1c, #ff3b5c, #b91c1c);
@@ -2572,10 +2752,12 @@
             border-bottom: 1px solid rgba(255, 255, 255, 0.3);
             box-shadow: 0 4px 16px rgba(255, 59, 92, 0.45);
         }
+        
         body.is-offline .offline-status-banner {
             display: block;
             animation: hudSlideDown 0.3s ease;
         }
+        
         .offline-cache-badge {
             display: inline-flex;
             align-items: center;
@@ -2588,10 +2770,40 @@
             color: #6ee7b7;
             border: 1px solid rgba(16, 185, 129, 0.4);
         }
+        
         body.is-offline .offline-cache-badge {
             background: rgba(255, 200, 59, 0.16);
             color: var(--accent-gold);
             border-color: rgba(255, 200, 59, 0.45);
+        }
+        /* تحسينات الأداء والسلاسة (GPU & Layout Containment) */
+        
+        .card {
+            contain: layout style;
+            content-visibility: auto;
+            contain-intrinsic-size: 215px 380px;
+        }
+        
+        .ps-symbols-bg,
+        .ambient-particles,
+        .gaming-spotlight {
+            contain: strict;
+            transform: translateZ(0);
+        }
+        
+        .card-img-wrapper img {
+            backface-visibility: hidden;
+            transform: translateZ(0);
+        }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
@@ -2670,6 +2882,7 @@
             <div class="controls-bar">
                 <div class="filter-buttons" id="platform-filter-bar">
                     <button id="btn-All" type="button" class="filter-btn active" data-platform="All">الكل</button>
+                    <button id="btn-PS5" type="button" class="filter-btn" data-platform="PS5">ألعاب PS5</button>
                     <button id="btn-PS4" type="button" class="filter-btn" data-platform="PS4">ألعاب PS4</button>
                     <button id="btn-PS3" type="button" class="filter-btn" data-platform="PS3">ألعاب PS3</button>
                     <button id="btn-Favorites" type="button" class="filter-btn" data-platform="Favorites">⭐ المفضلة</button>
@@ -2952,6 +3165,7 @@
                     return ARABIC_GAME_IDS.has(Number(id)) && ARABIC_SURCHARGE_GAME_IDS.has(Number(id));
                 }
 
+
                 const STORE_CONFIG = Object.freeze({
                     schemaVersion: "1.1",
                     whatsappNumber: "201121347052",
@@ -2979,7 +3193,7 @@
                     royal: "#3b82f6",
                     orange: "#ff6b00"
                 });
-                const ALLOWED_PLATFORMS = Object.freeze(["All", "PS4", "PS3", "Favorites", "Offers"]);
+                const ALLOWED_PLATFORMS = Object.freeze(["All", "PS5", "PS4", "PS3", "Favorites", "Offers"]);
                 const ALLOWED_GENRES = Object.freeze(["الكل", "معربة", "زوجي", "أكشن", "رياضة", "سباقات", "رعب", "مغامرات", "قتال"]);
                 const TWO_PLAYER_GAME_IDS = new Set([5, 14, 15, 16, 17, 18, 19, 21, 26, 28, 31, 33, 40, 41, 49, 50, 53, 54, 56, 65, 67, 78, 85, 86, 95, 96, 108, 111, 113, 115, 116, 128, 129, 136, 141, 143, 155, 160, 992, 975, 964, 962, 960, 956, 936, 935, 923, 918, 908]);
 
@@ -3084,7 +3298,7 @@
                     platform: "عروض",
                     size: "عرض خاص",
                     sizeGB: 0,
-                    price: 450,
+                    price: 500,
                     searchKey: "عرض ال500",
                     description: "تعديلة + باقة العاب كاملة من اختيارك"
                 }, {
@@ -3093,11 +3307,13 @@
                     platform: "عروض",
                     size: "خصم خاص",
                     sizeGB: 0,
-                    price: 650,
+                    price: 700,
                     searchKey: "عرض ال1000",
                     description: "تعديلة + باقة العاب كاملة من اختيارك "
                 }]);
 
+                // لإضافة لعبة PS5: أضفها هنا بخاصية platform: "PS5" وستظهر تلقائياً بدلاً من بطاقات "قريباً"
+                // { id: 5001, name: "اسم اللعبة", platform: "PS5", size: "70 GB", price: 100, description: "وصف اللعبة" },
                 const rawGamesList = [{
                     id: 1,
                     name: "The Last of Us Part II",
@@ -4239,6 +4455,146 @@
                     size: "35 GB",
                     price: 50,
                     description: "مغامرة أكشن في لندن الفيكتورية."
+                }, {
+                    id: 164,
+                    name: "LEGO The Hobbit",
+                    platform: "PS4",
+                    size: "8 GB",
+                    price: 30,
+                    description: "مغامرة LEGO مستوحاة من فيلم الهوبيت."
+                }, {
+                    id: 165,
+                    name: "Sleeping Dogs: Definitive Edition",
+                    platform: "PS4",
+                    size: "18 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في عالم جريمة وعصابات."
+                }, {
+                    id: 166,
+                    name: " LEGO Marvel Super Heroes",
+                    platform: "PS4",
+                    size: "6 GB",
+                    price: 30,
+                    description: "مغامرة LEGO مستوحاة من أفلام مارفل."
+                }, {
+                    id: 167,
+                    name: " Hitman: The Complete First Season",
+                    platform: "PS4",
+                    size: "43 GB",
+                    price: 50,
+                    description: "مغامرة العميل 47 في مهمات اغتيال متعددة."
+                }, {
+                    id: 168,
+                    name: "A Plague Tale: Innocence",
+                    platform: "PS4",
+                    size: "37 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في عالم مرض وفقر."
+                }, {
+                    id: 169,
+                    name: "HAJWALA",
+                    platform: "PS4",
+                    size: "2 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في عالم خيالي مليء بالأسرار."
+                }, {
+                    id: 170,
+                    name: "Jumanji: The Video Game",
+                    platform: "PS4",
+                    size: "2 GB",
+                    price: 50,
+                    description: "مغامرة تعاونية مستوحاة من فيلم جومانجي."
+                }, {
+                    id: 171,
+                    name: "SpongeBob SquarePants: Battle for Bikini Bottom",
+                    platform: "PS4",
+                    size: "9 GB",
+                    price: 30,
+                    description: "مغامرة تعاونية مستوحاة من فيلم سبونج بوب."
+                }, {
+                    id: 172,
+                    name: " SnowRunner",
+                    platform: "PS4",
+                    size: "29 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في عالم باردة وصعبة."
+                }, {
+                    id: 173,
+                    name: "Sonic Colors: Ultimate",
+                    platform: "PS4",
+                    size: "6 GB",
+                    price: 30,
+                    description: "مغامرة أكشن في عالم سونيك الملون."
+                }, {
+                    id: 174,
+                    name: " Need for Speed: Hot Pursuit Remastered",
+                    platform: "PS4",
+                    size: "23 GB",
+                    price: 50,
+                    description: "سباقات سيارات ومطاردات شرطة مثيرة."
+                }, {
+                    id: 175,
+                    name: "Daxter",
+                    platform: "PS4",
+                    size: "4 GB",
+                    price: 30,
+                    description: "مغامرة منصات ممتعة مع شخصية داكستر."
+                }, {
+                    id: 176,
+                    name: "Prince of Persia: The lost crown",
+                    platform: "PS4",
+                    size: "15 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في عالم فارس الأساطير."
+                }, {
+                    id: 177,
+                    name: "PJ Masks Power Heroes: Mighty Alliance ",
+                    platform: "PS4",
+                    size: "6 GB",
+                    price: 30,
+                    description: "مغامرة تعاونية مستوحاة من مسلسل PJ Masks."
+                }, {
+                    id: 178,
+                    name: " Miraculous: Paris Under Siege",
+                    platform: "PS4",
+                    size: "8 GB",
+                    price: 30,
+                    description: "مغامرة تعاونية مستوحاة من مسلسل Miraculous."
+                }, {
+                    id: 179,
+                    name: "Barbie™ Horse trails",
+                    platform: "PS4",
+                    size: "2 GB",
+                    price: 30,
+                    description: "مغامرة ممتعة مع باربي وركوب الخيل."
+                }, {
+                    id: 180,
+                    name: "Sniper Elite 4",
+                    platform: "PS4",
+                    size: "32 GB",
+                    price: 50,
+                    description: "مغامرة تصويب وتسلل في الحرب العالمية الثانية."
+                }, {
+                    id: 181,
+                    name: "TopSpin 2K25",
+                    platform: "PS4",
+                    size: "23 GB",
+                    price: 50,
+                    description: "محاكاة رياضية واقعية لتنس الأرضي."
+                }, {
+                    id: 182,
+                    name: " Killzone: Shadow Fall",
+                    platform: "PS4",
+                    size: "43 GB",
+                    price: 50,
+                    description: "مغامرة أكشن في عالم مستقبلي مليء بالحروب."
+                }, {
+                    id: 183,
+                    name: "Bendy and the Dark Revival",
+                    platform: "PS4",
+                    size: "8 GB",
+                    price: 50,
+                    description: "مغامرة رعب وألغاز في عالم كرتوني مظلم."
                 }, {
                     id: 999,
                     name: "Air Conflicts Secret Wars",
@@ -5521,9 +5877,9 @@
                     const inputEl = document.getElementById("custom-free-gb-input");
                     if (!inputEl) return;
                     const val = parseFloat(inputEl.value);
-                    if (isNaN(val) || val < 1 || val > 8000) {
+                    if (isNaN(val) || val < 1 || val > 1970) {
                         playSound("error");
-                        showToast("برجاء إدخال مساحة متبقية صحيحة (من 1 إلى 2000 GB)", true);
+                        showToast("برجاء إدخال مساحة متبقية صحيحة (من 1 إلى 1970 GB)", true);
                         return;
                     }
                     const currentUsedGB = cart.reduce((sum, item) => sum + (item.sizeGB || 0), 0);
@@ -6046,7 +6402,7 @@
                                 ${buildCardImageHtml(true, offer.id, offer.name)}
                             </div>
                             <div class="card-info-body">
-                                <h3 class="card-title" data-action="details" data-offer="0" data-id="${game.id}" style="cursor: pointer;">${highlightedName}</h3>
+                                <h3 class="card-title" data-action="details" data-offer="1" data-id="${offer.id}" style="cursor: pointer;">${highlightedName}</h3>
                                 <div class="card-badges-row">
                                     <span class="tag offer">عروض خاصة</span>
                                 </div>
@@ -6069,7 +6425,13 @@
                     if (genreBar) genreBar.style.display = 'flex';
                     if (searchBoxWrapper) searchBoxWrapper.style.display = 'block';
                     if (sortSelect) sortSelect.style.display = 'block';
-                    if (sectionMainTitle) sectionMainTitle.innerText = currentPlatform === 'Favorites' ? '⭐ الألعاب المفضلة' : '🕹️ قائمة الألعاب';
+                    if (sectionMainTitle) {
+                        if (currentPlatform === 'Favorites') sectionMainTitle.innerText = '⭐ الألعاب المفضلة';
+                        else if (currentPlatform === 'PS5') sectionMainTitle.innerText = '🎮 ألعاب PS5';
+                        else if (currentPlatform === 'PS4') sectionMainTitle.innerText = '🎮 ألعاب PS4';
+                        else if (currentPlatform === 'PS3') sectionMainTitle.innerText = '🎮 ألعاب PS3';
+                        else sectionMainTitle.innerText = '🕹️ قائمة الألعاب';
+                    }
                 }
 
                 const sortValue = sortSelect ? sortSelect.value : 'default';
@@ -6110,7 +6472,73 @@
                 renderPaginationControls(totalItems, totalPages);
 
                 if (totalItems === 0) {
-                    grid.innerHTML = '<p style="color: var(--text-muted); padding: 30px; text-align: center; grid-column: 1/-1;">لا توجد ألعاب تطابق بحثك أو تصنيفك الحالي.</p>';
+                    if (currentPlatform === 'PS5' && !searchQuery) {
+                        const paginationWrapper = document.getElementById('pagination-wrapper');
+                        const topIndicator = document.getElementById('top-page-indicator');
+                        if (paginationWrapper) paginationWrapper.innerHTML = '';
+                        if (topIndicator) topIndicator.style.display = 'none';
+
+                        const banner = document.createElement('div');
+                        banner.className = 'ps5-coming-banner';
+                        banner.innerHTML = `
+                            <div>
+                                <h3 class="ps5-coming-banner-title">🎮 مكتبة ألعاب PS5</h3>
+                                <p class="ps5-coming-banner-sub">جاري تجهيز أقوى ألعاب الجيل الجديد — ستتوفر قريباً بإذن الله</p>
+                            </div>
+                            <span class="ps5-coming-pill">⏳ قريباً</span>
+                        `;
+                        fragment.appendChild(banner);
+
+                        const teaserPalettes = [
+                            'linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 55%, #0f172a 100%)',
+                            'linear-gradient(135deg, #a855f7 0%, #4c1d95 55%, #090d16 100%)',
+                            'linear-gradient(135deg, #f43f5e 0%, #881337 55%, #0c101b 100%)',
+                            'linear-gradient(135deg, #10b981 0%, #064e3b 55%, #090f18 100%)',
+                            'linear-gradient(135deg, #f59e0b 0%, #78350f 55%, #0d1018 100%)',
+                            'linear-gradient(135deg, #38bdf8 0%, #6366f1 55%, #0a0e1a 100%)',
+                            'linear-gradient(135deg, #ec4899 0%, #3b0764 55%, #090c14 100%)',
+                            'linear-gradient(135deg, #14b8a6 0%, #1d4ed8 55%, #070b14 100%)'
+                        ];
+
+                        teaserPalettes.forEach((bg, idx) => {
+                            const card = document.createElement('div');
+                            card.className = 'card coming-soon-card';
+                            card.setAttribute('aria-label', 'لعبة PS5 قريباً');
+                            card.style.animationDelay = `${idx * 35}ms`;
+                            card.innerHTML = `
+                                <div class="coming-soon-cover">
+                                    <div class="coming-soon-blur-art" style="background: ${bg};"></div>
+                                    <div class="coming-soon-frost">
+                                        <span class="coming-soon-lock">🎮</span>
+                                        <span class="coming-soon-badge">قريباً</span>
+                                    </div>
+                                </div>
+                                <div class="card-info-body">
+                                    <div class="coming-soon-title-bar"></div>
+                                    <div class="card-badges-row">
+                                        <span class="tag ps5">PS5</span>
+                                    </div>
+                                    <div class="card-meta-row coming-soon-meta-blur">
+                                        <span class="game-price-badge">💵 --- ج.م</span>
+                                        <span class="card-space-pill">💾 -- GB</span>
+                                    </div>
+                                </div>
+                                <div class="btn-container">
+                                    <button type="button" class="add-btn coming-soon-btn" disabled>قريباً ⏳</button>
+                                </div>
+                            `;
+                            fragment.appendChild(card);
+                        });
+
+                        grid.appendChild(fragment);
+                        return;
+                    }
+
+                    let emptyMsg = 'لا توجد ألعاب تطابق بحثك أو تصنيفك الحالي.';
+                    if (currentPlatform === 'Favorites') {
+                        emptyMsg = '⭐ قائمة المفضلة فارغة حالياً.';
+                    }
+                    grid.innerHTML = `<p style="color: var(--text-muted); padding: 30px; text-align: center; grid-column: 1/-1; line-height: 1.9;">${emptyMsg}</p>`;
                     return;
                 }
 
@@ -6657,15 +7085,16 @@
                     return;
                 }
 
-                cartContainer.innerHTML = '';
                 let totalPrice = 0;
                 let totalSizeGB = 0;
+                const cartHtmlParts = new Array(cart.length);
 
-                cart.forEach(item => {
+                for (let i = 0; i < cart.length; i++) {
+                    const item = cart[i];
                     totalPrice += item.price || 0;
                     totalSizeGB += item.sizeGB || 0;
                     const detailsText = item.platform === 'عروض' ? `🏷️ ${escapeHTML(item.size)}` : `💾 ${escapeHTML(item.size)}`;
-                    cartContainer.innerHTML += `
+                    cartHtmlParts[i] = `
                         <div class="cart-item">
                             <div>
                                 <strong>${escapeHTML(item.name)}</strong><br>
@@ -6674,7 +7103,8 @@
                             <span class="remove-icon" data-remove-id="${item.id}" role="button" tabindex="0" aria-label="إزالة">✕</span>
                         </div>
                     `;
-                });
+                }
+                cartContainer.innerHTML = cartHtmlParts.join('');
 
                 if (totalContainer) {
                     totalContainer.innerHTML = `
@@ -7205,7 +7635,35 @@
             });
 
             if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.protocol === 'http:')) {
+                navigator.serviceWorker.addEventListener('message', (event) => {
+                    const data = event.data;
+                    if (!data) return;
+                    const badge = document.getElementById('offline-cache-status');
+                    if (!badge) return;
+                    if (data.type === 'PRECACHE_PROGRESS' && navigator.onLine) {
+                        if (data.isComplete) {
+                            badge.dataset.cached = '1';
+                            badge.innerText = `✅ جاهز أوفلاين (${data.cached} صورة محفوظة)`;
+                        } else {
+                            const pct = data.total > 0 ? Math.round((data.done / data.total) * 100) : 0;
+                            badge.innerText = `⏳ جاري تجهيز الأوفلاين: ${pct}%`;
+                        }
+                    }
+                });
+
                 window.addEventListener('load', () => {
+                    let precacheSent = false;
+                    const allCatalogIds = [
+                        ...offersList.map(o => `offer_${o.id}`),
+                        ...gamesList.map(g => String(g.id))
+                    ];
+
+                    function sendPrecacheOnce(worker) {
+                        if (precacheSent || !worker) return;
+                        precacheSent = true;
+                        worker.postMessage({ type: 'PRECACHE_ALL_IMAGES', ids: allCatalogIds });
+                    }
+
                     navigator.serviceWorker.register('./sw.js', { scope: './' })
                         .then((registration) => {
                             const badge = document.getElementById('offline-cache-status');
@@ -7214,13 +7672,12 @@
                                 updateNetworkStatusUI();
                             }
                             if (navigator.serviceWorker.controller) {
-                                navigator.serviceWorker.controller.postMessage({ type: 'PRECACHE_ALL_IMAGES' });
+                                sendPrecacheOnce(navigator.serviceWorker.controller);
+                            } else {
+                                navigator.serviceWorker.ready.then((reg) => {
+                                    sendPrecacheOnce(reg.active);
+                                });
                             }
-                            navigator.serviceWorker.ready.then((reg) => {
-                                if (reg.active) {
-                                    reg.active.postMessage({ type: 'PRECACHE_ALL_IMAGES' });
-                                }
-                            });
                             registration.addEventListener('updatefound', () => {
                                 const newWorker = registration.installing;
                                 if (!newWorker) return;
